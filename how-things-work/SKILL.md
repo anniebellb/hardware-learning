@@ -102,6 +102,10 @@ These came out of review with the skill's owner. Don't restyle them per device; 
 - **Explore**: hint "Drag to rotate · Scroll to zoom · Click a part" at top centre; action buttons and the explode slider at the bottom; auto-rotate (one turn per ~40 s) until the first interaction; details card with color dot, "Part", name, description, stat tag. No "Watch: …" links.
 - **Quiz**: the parts list is hidden; a non-clickable stepper marks each question ✓/✗ by the first click; a wrong click names what was clicked, the second adds the hint, the third reveals the answer; next question zooms back out. Results: score ring, "3 of 4", a headline, Try again, a review list that highlights each answer.
 
+## Voice tutor (prototype)
+
+`--tutor devices/<device>/tutor.json` builds `<device>-tutor.html`, where the Quiz tab is a conversation with an ElevenLabs voice agent that asks the questions, takes questions, and drives the model while it talks. `scripts/tutor_agent.py` creates and updates the agent from teardown.json. The plain build is unchanged. Read `references/tutor.md`.
+
 ## Reference files
 
 - `references/content-design.md`: choosing parts, descriptions, colors, actions, quiz questions. Read before writing teardown.json.

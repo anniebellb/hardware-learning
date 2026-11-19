@@ -128,3 +128,13 @@ body { letter-spacing: -0.01em; }
 .tw-chap-title { font-weight: 400; font-size: 15px; }
 .tw-chap.on .tw-chap-title { font-weight: 600; }
 .tw-resume { font-weight: 500; }
+
+/* tutor: the same solid, square stage controls */
+.tw-tctl, .tw-tfind { border-radius: 0; box-shadow: var(--tw-control-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tw-tctl { background: var(--tw-control); border: 1px solid var(--tw-control-edge); }
+.tw-tfind { font-weight: 500; }
+.tw-tbtn, .tw-tsend, .tw-tform input { border-color: var(--tw-control-edge); }
+.tw-tut-go { font-weight: 500; }
+.tw-qcard, .tw-graph, .tw-chal { border: 1px solid var(--tw-control-edge); border-radius: 0; box-shadow: var(--tw-control-shadow); }
+.tw-qopt, .tw-qopt b { border-color: var(--tw-control-edge); }
+.tw-qopt { border-radius: 0; }

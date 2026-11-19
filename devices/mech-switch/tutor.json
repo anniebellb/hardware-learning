@@ -1,0 +1,183 @@
+{
+  "agentId": "agent_8501m7tqjgtjekh9v2zqs3f7fnj0",
+  "name": "Doug",
+  "tab": "Quiz",
+  "intro": "Doug, your tutor, asks you a few questions out loud and takes the switch apart as you talk. Ask him anything along the way.",
+  "action": "press",
+  "inside": [
+    "stem",
+    "spring",
+    "contacts"
+  ],
+  "assembly": [
+    [
+      "pcb"
+    ],
+    [
+      "lower_housing"
+    ],
+    [
+      "contacts",
+      "spring"
+    ],
+    [
+      "stem"
+    ],
+    [
+      "upper_housing"
+    ],
+    [
+      "keycap"
+    ]
+  ],
+  "pieces": [
+    {
+      "id": "keycap_socket",
+      "node": "Keycap_Socket",
+      "label": "Cross-shaped socket",
+      "aliases": [
+        "socket",
+        "cross socket",
+        "keycap socket"
+      ],
+      "view": [
+        0.6,
+        -0.9,
+        1.1
+      ],
+      "frame": [
+        "keycap"
+      ]
+    },
+    {
+      "id": "stem_cross",
+      "node": "Stem_Cross",
+      "label": "Cross mount",
+      "aliases": [
+        "stem cross",
+        "cross",
+        "stem top"
+      ],
+      "view": [
+        0.6,
+        -0.9,
+        1.1
+      ],
+      "frame": [
+        "keycap_socket",
+        "stem_cross"
+      ]
+    },
+    {
+      "id": "stem_leg",
+      "node": "Stem_Leg",
+      "label": "Leg",
+      "aliases": [
+        "stem leg",
+        "stem's leg"
+      ],
+      "view": [
+        -1.0,
+        0.3,
+        -0.12
+      ],
+      "cut": true,
+      "frame": [
+        "stem_leg",
+        "contacts"
+      ]
+    },
+    {
+      "id": "moving_leaf",
+      "node": "Leaf_Moving",
+      "label": "Moving leaf",
+      "aliases": [
+        "moving contact",
+        "moving leaf contact"
+      ],
+      "view": [
+        -1.0,
+        0.3,
+        -0.12
+      ],
+      "cut": true,
+      "frame": [
+        "contacts",
+        "stem_leg"
+      ]
+    },
+    {
+      "id": "fixed_leaf",
+      "node": "Leaf_Fixed",
+      "label": "Fixed leaf",
+      "aliases": [
+        "fixed contact",
+        "fixed leaf contact"
+      ],
+      "view": [
+        -1.0,
+        0.3,
+        -0.12
+      ],
+      "cut": true,
+      "frame": [
+        "contacts",
+        "stem_leg"
+      ]
+    }
+  ],
+  "agent": {
+    "name": "How Things Work tutor: Mechanical Keyboard Switch",
+    "voice": "Quentin",
+    "voiceId": "Aa6nEBJJMKJwJkCx8VU2",
+    "llm": "claude-haiku-5-5",
+    "reasoningEffort": "none",
+    "ttsModel": "eleven_v4_turbo",
+    "tts": {
+      "stability": 0.8,
+      "similarity_boost": 0.8,
+      "speed": 0.94
+    },
+    "maxMinutes": 10,
+    "allowHosts": [
+      "localhost",
+      "127.0.0.1",
+      "localhost:8765",
+      "127.0.0.1:8765"
+    ],
+    "firstMessage": "Hi, I'm Doug, your tutor for this keyboard switch. I'll ask you four questions, and after each one I'll take the switch apart to show you how that piece works. Stop me any time to ask something. Shall we start?",
+    "notes": [
+      "The switch has seven parts, from the top down: keycap, upper housing, stem, spring, leaf contacts, lower housing and circuit board.",
+      "The learner has just watched a 1 minute 22 second narrated video of this switch (its script is below) and may have explored the 3D model.",
+      "This is a linear switch: no tactile bump and no click. The clicking sound in the video is the key bottoming out, played as a sound effect.",
+      "Actuation (contacts close) happens at 2 mm; the key bottoms out at 4 mm. Force is about 45 grams at actuation, rising to about 62 grams at the bottom.",
+      "A whole press and release takes about a twentieth of a second at real speed."
+    ],
+    "plan": [
+      "After the spring (question 1): pull out the spring, draw an arrow up from it labelled 'pushes back', show the force graph and press slowly; the force climbs from about 30 grams to about 62 at the bottom.",
+      "After the contacts (question 2): show the leaf contacts and the stem's leg with the housing cut open, hold the press at 1.9 mm, and put up a 'predict' card: what happens in the next fraction of a millimetre? (answer: the contacts touch and the press is sent). Then carry on the press, and draw a moving arrow from the leaf contacts to the circuit board labelled 'current'.",
+      "After the stem (question 3): show the stem's leg with the contacts, then start the 'press' challenge: the learner drags the key down and stops where they think the press registers. Tell them how close they were to 2 mm.",
+      "After the upper housing (question 4): write 'clear, so LED light shows' by it, then show the keyboard: every key has its own switch.",
+      "At the end: offer the 'assemble' challenge to rebuild the switch."
+    ],
+    "toolIds": {
+      "show_parts": "tool_0001m7tqj26hfnzv3g23sa4t3ysz",
+      "take_apart": "tool_9301m7tqj2b6edgba4y9ber2mdcp",
+      "press_key": "tool_4701m7tqj2f9ev4tb80fhd6vy5mm",
+      "reset_view": "tool_6601m7tqj2n8fv6tgghpqgez2xbz",
+      "record_answer": "tool_8501m7tqj2wzf49tpm57k06spxyf",
+      "pull_out": "tool_2201m7tr4tzafzcv3yy9g04m8e9a",
+      "write_note": "tool_8401m7tr4vd2eckb4jf8wrrqy3yv",
+      "draw_arrow": "tool_1301m7tsdd6beegbjx91rzkerds9",
+      "show_graph": "tool_9701m7tsddatecvbzbtz9j4re944",
+      "show_card": "tool_9901m7tsddjhehebkc0phde85zx7",
+      "start_challenge": "tool_1301m7tsddrdfrbbxnkszm8t9fxe",
+      "show_keyboard": "tool_9001m7tsddwpef4rf8axxfd3yp47"
+    }
+  },
+  "assemblyView": [
+    1,
+    0.9,
+    -0.8
+  ]
+}

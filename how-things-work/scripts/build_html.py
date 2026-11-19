@@ -113,6 +113,24 @@ def validate(cfg, manifest):
             errors.append(f"challenge {i + 1}: unknown part '{d['select']}'")
         if d.get("action") and d["action"] not in action_ids:
             errors.append(f"challenge {i + 1}: unknown action '{d['action']}'")
+    tutor = cfg.get("tutor")
+    if tutor is not None:
+        piece_ids = set()
+        for pc in tutor.get("pieces", []):
+            if not pc.get("id") or not pc.get("label") or not (pc.get("node") or pc.get("part")):
+                errors.append(f"tutor piece {pc.get('id')}: needs id, label and node (or part)")
+            if pc.get("node") and known_nodes and pc["node"] not in known_nodes:
+                errors.append(f"tutor piece {pc.get('id')}: node '{pc['node']}' is not in the model")
+            if pc.get("id") in ids or pc.get("id") in piece_ids:
+                errors.append(f"tutor piece {pc.get('id')}: id clashes with a part or another piece")
+            piece_ids.add(pc.get("id"))
+        for pid in tutor.get("inside", []):
+            if pid not in ids:
+                errors.append(f"tutor: unknown part '{pid}' in inside")
+        if tutor.get("action") and tutor["action"] not in action_ids:
+            errors.append(f"tutor: unknown action '{tutor['action']}'")
+        if not tutor.get("agentId"):
+            warnings.append("tutor: no agentId yet; run scripts/tutor_agent.py to create the agent, then rebuild")
     scene_ids = [sc.get("id") for sc in cfg.get("video", {}).get("scenes", [])]
     if len(scene_ids) != len(set(scene_ids)):
         errors.append("video: duplicate scene ids")
@@ -263,9 +281,14 @@ def main():
     ap.add_argument("--theme", help="theme name in assets/themes (overrides teardown.json)")
     ap.add_argument("--narration", help="folder with narration.mp3 + narration.words.json (+ music, click); adds the Video tab")
     ap.add_argument("--zip", action="store_true", help="also write <out>.zip for a Mindsmith custom code tile")
+    ap.add_argument("--tutor", help="tutor.json (agent ID, pieces); the Quiz tab becomes a voice tutor. Default output <id>-tutor.html")
     a = ap.parse_args()
 
     cfg = json.loads(pathlib.Path(a.teardown).read_text())
+    if a.tutor:
+        tutor = json.loads(pathlib.Path(a.tutor).read_text())
+        # Only what the page needs; the prompt and voice live on the agent (scripts/tutor_agent.py).
+        cfg["tutor"] = {k: v for k, v in tutor.items() if k in ("agentId", "name", "tab", "intro", "pieces", "inside", "action", "slow", "minFrame", "assembly", "assemblyView", "autoLabel", "sdk", "connection")}
     model_dir = pathlib.Path(a.model)
     manifest_path = model_dir / "model.json"
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
@@ -290,7 +313,8 @@ def main():
         sys.exit(1)
     styles = (ASSETS / "styles.css").read_text() + "\n" + theme_css.read_text()
 
-    out = pathlib.Path(a.out) if a.out else pathlib.Path(a.teardown).resolve().parent / f"{cfg['id']}.html"
+    name = f"{cfg['id']}-tutor.html" if a.tutor else f"{cfg['id']}.html"
+    out = pathlib.Path(a.out) if a.out else pathlib.Path(a.teardown).resolve().parent / name
     audio_bytes = attach_narration(cfg, pathlib.Path(a.narration)) if a.narration else 0
 
     data = json.dumps(cfg, separators=(",", ":")).replace("</", "<\\/")
