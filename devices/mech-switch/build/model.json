@@ -1,0 +1,128 @@
+{
+  "units": "mm",
+  "upAxis": "Y",
+  "parts": {
+    "pcb": {
+      "nodes": [
+        "PCB"
+      ],
+      "explode": [
+        0,
+        -10,
+        0
+      ]
+    },
+    "lower_housing": {
+      "nodes": [
+        "Lower_Housing"
+      ],
+      "explode": [
+        0,
+        -4,
+        0
+      ]
+    },
+    "contacts": {
+      "nodes": [
+        "Leaf_Fixed",
+        "Leaf_Moving"
+      ],
+      "explode": [
+        0,
+        -4,
+        -10
+      ]
+    },
+    "spring": {
+      "nodes": [
+        "Spring"
+      ],
+      "explode": [
+        0,
+        6,
+        0
+      ]
+    },
+    "stem": {
+      "nodes": [
+        "Stem",
+        "Stem_Leg",
+        "Stem_Cross"
+      ],
+      "explode": [
+        0,
+        12,
+        0
+      ]
+    },
+    "upper_housing": {
+      "nodes": [
+        "Upper_Housing"
+      ],
+      "explode": [
+        0,
+        30,
+        0
+      ]
+    },
+    "keycap": {
+      "nodes": [
+        "Keycap",
+        "Keycap_Socket"
+      ],
+      "explode": [
+        0,
+        33,
+        0
+      ]
+    }
+  },
+  "nodes": {
+    "PCB": {
+      "part": "pcb",
+      "tris": 1960
+    },
+    "Lower_Housing": {
+      "part": "lower_housing",
+      "tris": 956
+    },
+    "Leaf_Fixed": {
+      "part": "contacts",
+      "tris": 24
+    },
+    "Leaf_Moving": {
+      "part": "contacts",
+      "tris": 36
+    },
+    "Spring": {
+      "part": "spring",
+      "tris": 7700
+    },
+    "Stem": {
+      "part": "stem",
+      "tris": 976
+    },
+    "Stem_Leg": {
+      "part": "stem",
+      "tris": 188
+    },
+    "Stem_Cross": {
+      "part": "stem",
+      "tris": 376
+    },
+    "Upper_Housing": {
+      "part": "upper_housing",
+      "tris": 432
+    },
+    "Keycap": {
+      "part": "keycap",
+      "tris": 300
+    },
+    "Keycap_Socket": {
+      "part": "keycap",
+      "tris": 242
+    }
+  },
+  "triangles": 13190,
+  "bytes": 274624
+}

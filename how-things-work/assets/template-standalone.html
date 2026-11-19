@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+{{STYLES}}
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<div class="tw">
+  <aside class="tw-side">
+    <div class="tw-phead">
+      <div class="tw-kicker" id="tw-cat"></div>
+      <h1 class="tw-title" id="tw-title"></h1>
+      <div class="tw-modes" id="tw-modes" role="tablist" aria-label="Mode"></div>
+    </div>
+
+    <div class="tw-body">
+      <section id="tw-video" hidden>
+        <div class="tw-label">Chapters</div>
+        <div class="tw-chapters" id="tw-chapters"></div>
+      </section>
+
+      <section id="tw-try" class="tw-card" hidden>
+        <h2>Try it yourself</h2>
+        <p class="tw-sub">Use the 3D model to complete each one.</p>
+        <div class="tw-tasks" id="tw-tasks"></div>
+        <div id="tw-try-done" hidden>
+          <p>All done. Ready to check what you know?</p>
+          <div class="tw-btns"><button class="tw-btn" id="tw-try-check">Check yourself</button></div>
+        </div>
+      </section>
+
+      <section id="tw-explore">
+        <div class="tw-label">Parts</div>
+        <div class="tw-list" id="tw-list"></div>
+      </section>
+
+      <section id="tw-tour" class="tw-card" hidden>
+        <h2 id="tw-tour-title"></h2>
+        <p id="tw-tour-text"></p>
+        <nav class="tw-stepper" id="tw-tour-steps" aria-label="Tour steps"></nav>
+        <div class="tw-btns split">
+          <button class="tw-btn ghost" id="tw-tour-prev">Back</button>
+          <button class="tw-btn" id="tw-tour-next">Next</button>
+        </div>
+      </section>
+
+      <section id="tw-check" class="tw-card" hidden>
+        <h2 id="tw-check-prompt"></h2>
+        <p class="tw-sub" id="tw-check-sub">Click the part on the model.</p>
+        <div class="tw-stepper" id="tw-check-steps" role="img"></div>
+        <div class="tw-feedback" id="tw-check-feedback" role="status" hidden></div>
+        <div class="tw-result" id="tw-check-result" hidden>
+          <div class="tw-score">
+            <div class="tw-ring" id="tw-score-ring" role="img">
+              <svg viewBox="0 0 100 100"><circle class="tw-ring-track" cx="50" cy="50" r="42"/><circle class="tw-ring-fill" id="tw-ring-fill" cx="50" cy="50" r="42"/></svg>
+              <div class="tw-ring-text"><b id="tw-score-pct"></b><span id="tw-score-frac"></span></div>
+            </div>
+            <div class="tw-score-side">
+              <p class="tw-score-note" id="tw-score-note"></p>
+              <button class="tw-btn" id="tw-check-retry">Try again</button>
+            </div>
+          </div>
+          <div class="tw-label">Review</div>
+          <div class="tw-review" id="tw-check-review"></div>
+        </div>
+        <div class="tw-btns"><button class="tw-btn" id="tw-check-next" hidden>Next question</button></div>
+      </section>
+    </div>
+
+    <div class="tw-detail" id="tw-detail" aria-live="polite">
+      <div class="tw-kicker" id="tw-dkick">Overview</div>
+      <div class="tw-dname" id="tw-dname"></div>
+      <p class="tw-ddesc" id="tw-ddesc"></p>
+      <span class="tw-stat" id="tw-dstat" hidden></span>
+      <div class="tw-dhint" id="tw-dhint">Click a part on the model or in the list to isolate it.</div>
+    </div>
+  </aside>
+
+  <main class="tw-stage" id="tw-stage">
+    <div class="tw-grain"></div><div class="tw-halo" id="tw-halo"></div><div class="tw-floor"></div>
+    <canvas id="tw-canvas" aria-label="Interactive 3D model"></canvas>
+    <div class="tw-badge" id="tw-badge"></div>
+    <div class="tw-callouts" id="tw-callouts" hidden aria-hidden="true"></div>
+    <div class="tw-gauge" id="tw-gauge" hidden aria-hidden="true">
+      <div class="tw-gauge-row"><span>Travel</span><b id="tw-g-travel">0.0 mm</b></div>
+      <div class="tw-gauge-bar"><i id="tw-g-fill"></i><em id="tw-g-mark"></em></div>
+      <div class="tw-gauge-row"><span>Force</span><b id="tw-g-force"></b></div>
+    </div>
+    <div class="tw-endcard" id="tw-endcard" role="dialog" aria-labelledby="tw-endcard-title" hidden>
+      <h2 id="tw-endcard-title">Your turn</h2>
+      <p>Take it apart yourself in Explore, then take the Quiz to see what you learned.</p>
+      <div class="tw-btns">
+        <button class="tw-btn" id="tw-end-explore">Explore</button>
+        <button class="tw-btn ghost" id="tw-end-quiz">Take the quiz</button>
+      </div>
+      <button class="tw-replay" id="tw-end-replay">Watch again</button>
+    </div>
+    <div class="tw-tools">
+      <button class="tw-tool" id="tw-rot" title="Auto-rotate" aria-label="Auto-rotate" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a9 9 0 1 1-3-6.7"/><polyline points="21 3 21 9 15 9"/></svg></button>
+      <button class="tw-tool" id="tw-xray" title="X-ray" aria-label="X-ray" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></button>
+      <button class="tw-tool" id="tw-home" title="Recenter" aria-label="Recenter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+    </div>
+    <div class="tw-readout" id="tw-readout" hidden></div>
+    <div class="tw-toast" id="tw-toast" role="status"></div>
+    <div class="tw-tip" id="tw-tip" hidden></div>
+    <div class="tw-hint" id="tw-hint"><kbd>Drag</kbd> to rotate · <kbd>Scroll</kbd> to zoom · <kbd>Click</kbd> a part</div>
+    <div class="tw-dock">
+      <div class="tw-actions" id="tw-actions"></div>
+      <div class="tw-slider">
+        <span class="tw-elabel">Assembled</span>
+        <input type="range" id="tw-scrub" min="0" max="100" value="0" aria-label="Explode amount">
+        <span class="tw-elabel">Exploded</span>
+        <span class="tw-epct" id="tw-epct">0%</span>
+      </div>
+    </div>
+    <div class="tw-player" id="tw-player" hidden>
+      <button class="tw-resume" id="tw-resume" hidden><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="7,4 20,12 7,20"/></svg>Resume video</button>
+      <div class="tw-vprompt" id="tw-vprompt">Press play to watch the <span id="tw-vlen"></span> walkthrough</div>
+      <div class="tw-vcap" id="tw-vcap"></div>
+      <div class="tw-vbar">
+        <button class="tw-vbtn" id="tw-vplay" aria-label="Play video"></button>
+        <div class="tw-vtrack"><input type="range" id="tw-vscrub" min="0" max="1000" value="0" aria-label="Video position"><div class="tw-vticks" id="tw-vticks" aria-hidden="true"></div></div>
+        <span class="tw-vtime" id="tw-vtime">0:00</span>
+      </div>
+    </div>
+    <div class="tw-loader" id="tw-loader"><div class="tw-spin"></div><div id="tw-loader-text">Loading 3D model</div></div>
+  </main>
+</div>
+
+<script type="application/json" id="teardown-data">{{DATA}}</script>
+<script type="application/octet-stream" id="teardown-model">{{MODEL}}</script>
+<script type="module">
+{{ENGINE}}
+</script>
+</body>
+</html>

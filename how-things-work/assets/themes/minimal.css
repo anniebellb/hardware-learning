@@ -1,0 +1,130 @@
+/* Minimal theme: clean, bright, product-page feel. System type (SF Pro on Apple devices),
+   white surfaces on light gray, one blue accent, no borders, soft shadows, pill controls. */
+:root {
+  --tw-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Helvetica Neue', 'Inter', Arial, sans-serif;
+  --tw-bg: #f5f5f7;
+  --tw-panel: #ffffff;
+  --tw-ink: #1d1d1f;
+  --tw-muted: #6e6e73;
+  --tw-faint: #86868b;
+  --tw-line: rgba(0, 0, 0, 0.06);
+  --tw-hover: rgba(0, 0, 0, 0.035);
+  --tw-hover2: rgba(0, 0, 0, 0.06);
+  --tw-accent: #0071e3;
+  --tw-accent-ink: #ffffff;
+  --tw-stage1: #ffffff;
+  --tw-stage2: #d9d9de;
+  --tw-stage-edge: rgba(0, 0, 0, 0.10);
+  --tw-control: #ffffff;
+  --tw-control-edge: rgba(0, 0, 0, 0.08);
+  --tw-control-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 4px 14px rgba(0, 0, 0, 0.10);
+  --tw-stage-shadow: rgba(0, 0, 0, 0.10);
+  --tw-halo: rgba(0, 113, 227, 0.05);
+  --tw-glass: rgba(255, 255, 255, 0.8);
+  --tw-track: rgba(0, 0, 0, 0.09);
+  --tw-todo: #e8e8ed;
+  --tw-todo-ink: #6e6e73;
+  --tw-ok: #248a3d;
+  --tw-no: #d70015;
+  --tw-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 28px rgba(0, 0, 0, 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --tw-bg: #000000; --tw-panel: #1c1c1e; --tw-ink: #f5f5f7; --tw-muted: #a1a1a6; --tw-faint: #6e6e73;
+    --tw-line: rgba(255, 255, 255, 0.08); --tw-hover: rgba(255, 255, 255, 0.05); --tw-hover2: rgba(255, 255, 255, 0.09);
+    --tw-accent: #2997ff; --tw-accent-ink: #ffffff;
+    --tw-stage1: #2c2c2e; --tw-stage2: #0e0e10; --tw-stage-edge: rgba(255, 255, 255, 0.10);
+    --tw-control: #3a3a3c; --tw-control-edge: rgba(255, 255, 255, 0.10); --tw-control-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.4); --tw-stage-shadow: rgba(0, 0, 0, 0.6); --tw-halo: rgba(41, 151, 255, 0.07);
+    --tw-glass: rgba(44, 44, 46, 0.72); --tw-track: rgba(255, 255, 255, 0.16); --tw-todo: #3a3a3c; --tw-todo-ink: #a1a1a6;
+    --tw-ok: #30d158; --tw-no: #ff453a; --tw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.4);
+  }
+}
+:root[data-theme="dark"] {
+  --tw-bg: #000000; --tw-panel: #1c1c1e; --tw-ink: #f5f5f7; --tw-muted: #a1a1a6; --tw-faint: #6e6e73;
+  --tw-line: rgba(255, 255, 255, 0.08); --tw-hover: rgba(255, 255, 255, 0.05); --tw-hover2: rgba(255, 255, 255, 0.09);
+  --tw-accent: #2997ff; --tw-accent-ink: #ffffff;
+  --tw-stage1: #2c2c2e; --tw-stage2: #0e0e10; --tw-stage-edge: rgba(255, 255, 255, 0.10);
+    --tw-control: #3a3a3c; --tw-control-edge: rgba(255, 255, 255, 0.10); --tw-control-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.4); --tw-stage-shadow: rgba(0, 0, 0, 0.6); --tw-halo: rgba(41, 151, 255, 0.07);
+  --tw-glass: rgba(44, 44, 46, 0.72); --tw-track: rgba(255, 255, 255, 0.16); --tw-todo: #3a3a3c; --tw-todo-ink: #a1a1a6;
+  --tw-ok: #30d158; --tw-no: #ff453a; --tw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 28px rgba(0, 0, 0, 0.4);
+}
+
+body { letter-spacing: -0.01em; }
+.tw { gap: 16px; padding: 16px; }
+
+/* panel */
+.tw-side { border: 0; border-radius: 0; box-shadow: var(--tw-shadow); }
+.tw-phead { padding: 24px 22px 14px; }
+.tw-kicker { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tw-muted); }
+.tw-title { font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin: 4px 0 18px; }
+.tw-modes { padding: 2px; border-radius: 0; background: rgba(118, 118, 128, 0.12); }
+.tw-mode { font-size: 13px; font-weight: 500; border-radius: 0; padding: 6px 0; color: var(--tw-ink); }
+.tw-mode.on { font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04); }
+.tw-label { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; color: var(--tw-muted); padding: 10px 10px 6px; }
+.tw-row { border-radius: 0; }
+.tw-el { font-size: 15px; font-weight: 400; padding: 11px 10px; border-radius: 0; }
+.tw-el.on { box-shadow: none; font-weight: 600; }
+.tw-dot { width: 9px; height: 9px; box-shadow: none; }
+
+.tw-card h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; margin: 4px 0 10px; }
+.tw-card p { font-size: 15px; line-height: 1.5; }
+.tw-stepper::before { height: 2px; }
+.tw-step { width: 24px; height: 24px; font-size: 12px; font-weight: 600; }
+.tw-step.on { box-shadow: 0 0 0 4px color-mix(in srgb, var(--tw-accent) 18%, transparent); }
+.tw-btn { border-radius: 999px; font-size: 14px; font-weight: 500; padding: 9px 20px; }
+.tw-feedback { border-radius: 0; font-weight: 500; }
+
+.tw-detail { border: 0; border-radius: 0; background: var(--tw-bg); margin: 0 14px 14px; padding: 18px; }
+#tw-dkick { display: flex; align-items: center; gap: 7px; }
+#tw-dkick::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--hue, var(--tw-accent)); }
+.tw-dname { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; }
+.tw-stat { border-radius: 0; font-size: 11.5px; font-weight: 600; padding: 3px 10px; background: var(--tw-panel); }
+.tw-ddesc { font-size: 14px; line-height: 1.5; }
+
+/* stage */
+.tw-stage { border: 1px solid var(--tw-stage-edge); border-radius: 0; box-shadow: var(--tw-shadow);
+  background: radial-gradient(95% 85% at 50% 38%, var(--tw-stage1) 20%, var(--tw-stage2) 100%); }
+.tw-grain { display: none; }
+.tw-halo { opacity: 0.6; }
+.tw-floor { opacity: 0.7; }
+/* controls floating on the stage: solid, square, lifted off the gray backdrop */
+.tw-badge, .tw-tool, .tw-readout, .tw-tip, .tw-action, .tw-slider {
+  background: var(--tw-control); border: 1px solid var(--tw-control-edge); border-radius: 0;
+  box-shadow: var(--tw-control-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tw-badge { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--tw-ink); padding: 6px 12px; top: 18px; left: 18px; }
+.tw-tools { top: 16px; right: 16px; gap: 8px; }
+.tw-tool { color: var(--tw-ink); }
+.tw-tool:hover { color: var(--tw-accent); }
+.tw-tool.on { background: var(--tw-accent); border-color: var(--tw-accent); color: var(--tw-accent-ink); }
+.tw-readout { font-weight: 600; }
+.tw-toast { border-radius: 0; font-weight: 500; background: rgba(29, 29, 31, 0.9); color: #f5f5f7; backdrop-filter: blur(20px); }
+.tw-tip { font-weight: 500; }
+/* hint sits quietly in the empty top-centre, away from the controls at the bottom */
+.tw-hint { top: 24px; bottom: auto; font-size: 12px; font-weight: 400; color: var(--tw-muted); }
+.tw-hint kbd { padding: 0; background: none; border: 0; border-radius: 0; font-weight: 600; color: var(--tw-ink); }
+
+.tw-dock { bottom: 28px; gap: 18px; width: min(520px, calc(100% - 32px)); }
+.tw-action { font-weight: 500; font-size: 14px; padding: 10px 20px; }
+.tw-action.on { border-color: var(--tw-accent); }
+.tw-slider { padding: 14px 24px; gap: 16px; }
+.tw-elabel { font-size: 12px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+.tw-epct { font-weight: 600; color: var(--tw-ink); }
+#tw-scrub { height: 4px; }
+#tw-scrub::-webkit-slider-thumb { width: 22px; height: 22px; border: 0; background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12); }
+#tw-scrub::-moz-range-thumb { width: 22px; height: 22px; border: 0; background: #fff;
+  box-shadow: 0 0.5px 4px rgba(0, 0, 0, 0.12), 0 6px 13px rgba(0, 0, 0, 0.12); }
+
+.tw-loader { font-size: 13px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* narrated video: square, solid surfaces like the other stage controls */
+.tw-vcap, .tw-vbar, .tw-vprompt, .tw-gauge, .tw-endcard, .tw-callout-tag {
+  background: var(--tw-control); border: 1px solid var(--tw-control-edge); border-radius: 0;
+  box-shadow: var(--tw-control-shadow); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tw-callout-tag { border: 1.5px solid var(--hue); font-weight: 500; }
+.tw-vcap { font-weight: 400; font-size: 16px; }
+.tw-endcard h2 { font-weight: 600; letter-spacing: -0.02em; }
+.tw-chap { border-radius: 0; }
+.tw-chap-title { font-weight: 400; font-size: 15px; }
+.tw-chap.on .tw-chap-title { font-weight: 600; }
+.tw-resume { font-weight: 500; }

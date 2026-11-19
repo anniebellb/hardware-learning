@@ -1,0 +1,11 @@
+# secrets and local environments
+.env
+.venv-align/
+.claude/
+__pycache__/
+*.pyc
+.DS_Store
+
+# kept locally, not shared: the pre-tutor copy (the main branch has it) and client material
+docs/pre-tutor-backup/
+docs/davita-dds-preceptor-concept.html

@@ -1,0 +1,764 @@
+{
+  "id": "mech-switch",
+  "title": "Mechanical Keyboard Switch",
+  "category": "Input Devices",
+  "badge": "Linear MX-style switch",
+  "overview": "Every key on a mechanical keyboard sits on its own switch: a tiny spring-loaded mechanism about 15 mm across. When the stem travels 2 mm, two metal contacts touch and the keyboard registers the keypress.",
+  "model": {
+    "fit": 1.5
+  },
+  "camera": {
+    "direction": [
+      1,
+      0.75,
+      1.6
+    ]
+  },
+  "parts": [
+    {
+      "id": "keycap",
+      "name": "Keycap",
+      "color": "#F59E0B",
+      "stat": "18 mm wide",
+      "desc": "The sculpted plastic cap your finger presses. A cross-shaped socket underneath grips the stem, so the cap pushes the stem straight down and can be pulled off and swapped without tools.",
+      "nodes": [
+        "Keycap",
+        "Keycap_Socket"
+      ]
+    },
+    {
+      "id": "upper_housing",
+      "name": "Upper Housing",
+      "color": "#38BDF8",
+      "stat": "Polycarbonate",
+      "desc": "The clear top shell. It keeps the stem sliding in a straight line, keeps dust out, and lets light from an LED on the circuit board shine up through the key.",
+      "material": {
+        "opacity": 0.38
+      }
+    },
+    {
+      "id": "stem",
+      "name": "Stem",
+      "color": "#EF4444",
+      "stat": "4 mm travel",
+      "desc": "The moving heart of the switch. It slides down when you press the key. A leg on its side holds the moving contact away from the fixed one until the stem has traveled 2 mm.",
+      "nodes": [
+        "Stem",
+        "Stem_Leg",
+        "Stem_Cross"
+      ]
+    },
+    {
+      "id": "spring",
+      "name": "Spring",
+      "color": "#A78BFA",
+      "stat": "45 gf",
+      "pickBox": true,
+      "desc": "A steel coil spring that resists your press and pushes the stem back up when you let go. Its stiffness sets how heavy the key feels: about 45 grams of force for a light linear switch."
+    },
+    {
+      "id": "contacts",
+      "name": "Leaf Contacts",
+      "color": "#EAB308",
+      "stat": "Gold-plated",
+      "view": [
+        0.9,
+        0.7,
+        -1.4
+      ],
+      "desc": "Two springy metal leaves wired to the circuit board. When the stem's leg moves out of the way, the moving leaf flexes against the fixed leaf and closes the circuit. That's the keypress."
+    },
+    {
+      "id": "lower_housing",
+      "name": "Lower Housing",
+      "color": "#94A3B8",
+      "stat": "Nylon",
+      "desc": "The base that holds the spring, contacts and stem in place. A center post and two plastic pegs below it line the switch up precisely with holes in the circuit board."
+    },
+    {
+      "id": "pcb",
+      "name": "Circuit Board",
+      "color": "#22C55E",
+      "stat": "1.6 mm thick",
+      "desc": "The printed circuit board. The contact pins are soldered into its copper pads, and copper traces wire every switch into a grid so the keyboard's controller can tell which key closed."
+    }
+  ],
+  "actions": [
+    {
+      "id": "press",
+      "label": "Press the key",
+      "duration": 2.6,
+      "tracks": [
+        {
+          "parts": [
+            "keycap",
+            "stem"
+          ],
+          "prop": "position",
+          "axis": "y",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.35,
+              -4
+            ],
+            [
+              0.62,
+              -4
+            ],
+            [
+              0.95,
+              0
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            "Spring"
+          ],
+          "prop": "scale",
+          "axis": "y",
+          "keys": [
+            [
+              0,
+              1
+            ],
+            [
+              0.35,
+              0.43
+            ],
+            [
+              0.62,
+              0.43
+            ],
+            [
+              0.95,
+              1
+            ]
+          ]
+        },
+        {
+          "nodes": [
+            "Leaf_Moving"
+          ],
+          "prop": "rotation",
+          "axis": "x",
+          "keys": [
+            [
+              0,
+              0
+            ],
+            [
+              0.16,
+              0
+            ],
+            [
+              0.2,
+              -11
+            ],
+            [
+              0.77,
+              -11
+            ],
+            [
+              0.81,
+              0
+            ]
+          ]
+        }
+      ],
+      "events": [
+        {
+          "t": 0.18,
+          "text": "2.0 mm: the contacts touch and the keypress is sent"
+        },
+        {
+          "t": 0.36,
+          "text": "4.0 mm: bottom out"
+        },
+        {
+          "t": 0.79,
+          "text": "Released: the contacts open and the spring resets the key"
+        }
+      ],
+      "readout": {
+        "label": "Travel",
+        "unit": "mm",
+        "decimals": 1,
+        "keys": [
+          [
+            0,
+            0
+          ],
+          [
+            0.35,
+            4
+          ],
+          [
+            0.62,
+            4
+          ],
+          [
+            0.95,
+            0
+          ]
+        ]
+      },
+      "gauge": {
+        "max": 4,
+        "mark": 2,
+        "markLabel": "Contacts close at 2 mm",
+        "force": [
+          [
+            0,
+            30
+          ],
+          [
+            2,
+            45
+          ],
+          [
+            4,
+            62
+          ]
+        ],
+        "forceUnit": "gf"
+      }
+    }
+  ],
+  "checkExplode": 0.65,
+  "checks": [
+    {
+      "prompt": "Which part pushes the key back up after you let go?",
+      "answer": "spring",
+      "hint": "It's made of coiled steel."
+    },
+    {
+      "prompt": "Which part actually closes the electrical circuit?",
+      "answer": "contacts",
+      "hint": "Look for the gold metal pieces."
+    },
+    {
+      "prompt": "Which part keeps the contacts apart until 2 mm of travel?",
+      "answer": "stem",
+      "hint": "It's the red part that moves with the keycap."
+    },
+    {
+      "prompt": "Which part lets LED light shine through to the key?",
+      "answer": "upper_housing",
+      "hint": "It's see-through."
+    }
+  ],
+  "video": {
+    "voice": "ElevenLabs \u00b7 Quentin - Narrator and Educator \u00b7 Eleven v4 \u00b7 English \u00b7 stability ~80%",
+    "musicVolume": 0.12,
+    "cutParts": [
+      "upper_housing",
+      "lower_housing",
+      "keycap"
+    ],
+    "terms": {
+      "keycap": [
+        "keycap",
+        "cap"
+      ],
+      "stem": [
+        "stem",
+        "stem's",
+        "leg"
+      ],
+      "upper_housing": [
+        "clear housing"
+      ],
+      "spring": [
+        "spring"
+      ],
+      "contacts": [
+        "contacts",
+        "gold leaves",
+        "leaf"
+      ],
+      "pcb": [
+        "circuit board"
+      ]
+    },
+    "scenes": [
+      {
+        "id": "intro",
+        "title": "One key, one switch",
+        "lead": 0.8,
+        "say": "Every key on a mechanical keyboard sits on its own tiny switch. Let's take one apart and see how a press becomes a signal.",
+        "cue": {
+          "context": true,
+          "camera": "wide",
+          "explode": 0,
+          "focus": []
+        },
+        "beats": [
+          {
+            "at": "its own tiny switch",
+            "cue": {
+              "context": false,
+              "focus": [],
+              "frame": [
+                {
+                  "node": "Keycap"
+                }
+              ],
+              "view": [
+                0.25,
+                1.3,
+                0.85
+              ],
+              "cameraMs": 2000,
+              "camera": "focus"
+            }
+          },
+          {
+            "at": "take one apart",
+            "cue": {
+              "explode": 0.55,
+              "camera": "home",
+              "spin": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "keycap",
+        "title": "The keycap",
+        "say": "On top is the keycap, the only part you ever touch. Underneath, a cross-shaped socket grips the stem, so when you push the cap, you push the stem.",
+        "cue": {
+          "explode": 0.45,
+          "focus": [
+            "keycap"
+          ]
+        },
+        "beats": [
+          {
+            "at": "underneath",
+            "cue": {
+              "focus": [
+                {
+                  "node": "Keycap_Socket",
+                  "label": "Cross-shaped socket"
+                }
+              ],
+              "view": [
+                0.6,
+                -0.9,
+                1.1
+              ],
+              "frame": [
+                "keycap"
+              ]
+            }
+          },
+          {
+            "at": "grips the stem",
+            "cue": {
+              "focus": [
+                {
+                  "node": "Keycap_Socket",
+                  "label": "Socket"
+                },
+                {
+                  "node": "Stem_Cross",
+                  "label": "Stem"
+                }
+              ],
+              "view": [
+                0.6,
+                -0.9,
+                1.1
+              ],
+              "frame": [
+                "keycap",
+                {
+                  "node": "Stem_Cross"
+                }
+              ]
+            }
+          },
+          {
+            "at": "when you push",
+            "cue": {
+              "focus": [
+                "keycap",
+                "stem"
+              ],
+              "camera": "stay",
+              "action": {
+                "id": "press",
+                "sync": [
+                  [
+                    0,
+                    "when you push"
+                  ],
+                  [
+                    0.35,
+                    "you push the stem"
+                  ]
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "stem",
+        "title": "The stem",
+        "say": "The stem slides straight down inside the clear housing. On its side, a small leg holds two metal contacts apart.",
+        "cue": {
+          "explode": 0,
+          "cut": true,
+          "focus": [
+            "stem"
+          ],
+          "view": [
+            0.35,
+            0.3,
+            1.0
+          ],
+          "action": {
+            "id": "press",
+            "sync": [
+              [
+                0,
+                "slides"
+              ],
+              [
+                0.35,
+                "down"
+              ],
+              [
+                0.62,
+                "clear housing"
+              ]
+            ]
+          }
+        },
+        "beats": [
+          {
+            "at": "clear housing",
+            "cue": {
+              "focus": [
+                "stem",
+                {
+                  "part": "upper_housing",
+                  "label": "Clear housing"
+                }
+              ],
+              "camera": "stay"
+            }
+          },
+          {
+            "at": "on its side",
+            "cue": {
+              "focus": [
+                {
+                  "node": "Stem_Leg",
+                  "label": "Leg"
+                }
+              ],
+              "frame": [
+                {
+                  "node": "Stem_Leg",
+                  "label": "Leg"
+                },
+                "contacts"
+              ],
+              "view": [
+                -1.0,
+                0.3,
+                -0.12
+              ],
+              "action": null
+            }
+          },
+          {
+            "at": "two metal contacts",
+            "cue": {
+              "focus": [
+                {
+                  "node": "Stem_Leg",
+                  "label": "Leg"
+                },
+                {
+                  "part": "contacts",
+                  "label": "Contacts"
+                }
+              ],
+              "camera": "stay"
+            }
+          }
+        ]
+      },
+      {
+        "id": "spring",
+        "title": "The spring",
+        "say": "Below it sits a steel spring. It resists your press and pushes the key back up when you let go.",
+        "cue": {
+          "explode": 0,
+          "cut": true,
+          "focus": [
+            "spring"
+          ],
+          "frame": [
+            "spring",
+            "stem"
+          ],
+          "view": [
+            0.35,
+            0.3,
+            1.0
+          ],
+          "action": {
+            "id": "press",
+            "sync": [
+              [
+                0,
+                "resists"
+              ],
+              [
+                0.35,
+                "and pushes"
+              ],
+              [
+                0.62,
+                "back up"
+              ],
+              [
+                0.95,
+                "let go"
+              ]
+            ]
+          },
+          "dim": [
+            "stem"
+          ]
+        }
+      },
+      {
+        "id": "contacts",
+        "title": "The contacts",
+        "say": "These gold leaves are the real switch. When the stem's leg slides down and out of the way, the moving leaf springs across and touches the other one. Current flows through them into the circuit board, and the keyboard knows the key is down.",
+        "cue": {
+          "explode": 0,
+          "cut": true,
+          "focus": [
+            {
+              "part": "contacts",
+              "label": "Contacts"
+            }
+          ],
+          "view": [
+            -1.0,
+            0.3,
+            -0.12
+          ]
+        },
+        "beats": [
+          {
+            "at": "the stem's leg",
+            "cue": {
+              "focus": [
+                {
+                  "node": "Stem_Leg",
+                  "label": "Leg"
+                },
+                {
+                  "part": "contacts",
+                  "label": "Contacts"
+                }
+              ],
+              "frame": [
+                {
+                  "node": "Stem_Leg",
+                  "label": "Leg"
+                },
+                "contacts"
+              ],
+              "camera": "stay",
+              "action": {
+                "id": "press",
+                "sync": [
+                  [
+                    0,
+                    "slides down"
+                  ],
+                  [
+                    0.17,
+                    "springs across"
+                  ],
+                  [
+                    0.2,
+                    "touches"
+                  ],
+                  [
+                    0.35,
+                    "current flows"
+                  ],
+                  [
+                    0.62,
+                    "key is down"
+                  ]
+                ]
+              }
+            }
+          },
+          {
+            "at": "current flows",
+            "cue": {
+              "focus": [
+                {
+                  "part": "contacts",
+                  "label": "Contacts"
+                },
+                {
+                  "part": "pcb",
+                  "label": "Circuit board"
+                }
+              ],
+              "frame": [
+                "contacts",
+                "pcb"
+              ],
+              "view": [
+                0.9,
+                0.9,
+                0.6
+              ],
+              "current": true
+            }
+          }
+        ]
+      },
+      {
+        "id": "together",
+        "title": "All together",
+        "hold": 0.8,
+        "say": "Now, all together. As you press, the force builds. At two millimeters, the contacts close, and the keypress is sent. At four millimeters, the key bottoms out, then the spring pushes it back up.",
+        "cue": {
+          "explode": 0,
+          "cut": true,
+          "focus": [],
+          "view": [
+            0.9,
+            0.45,
+            1.2
+          ],
+          "gauge": true,
+          "action": {
+            "id": "press",
+            "sync": [
+              [
+                0,
+                "as you press"
+              ],
+              [
+                0.18,
+                "contacts close"
+              ],
+              [
+                0.35,
+                "bottoms out"
+              ],
+              [
+                0.62,
+                "spring pushes"
+              ]
+            ]
+          },
+          "frame": [
+            "stem",
+            "spring",
+            "contacts",
+            "lower_housing",
+            "upper_housing"
+          ]
+        },
+        "beats": [
+          {
+            "at": "contacts close",
+            "cue": {
+              "focus": [
+                {
+                  "part": "contacts",
+                  "label": "Contacts"
+                }
+              ],
+              "ghost": false,
+              "camera": "stay"
+            }
+          },
+          {
+            "at": "bottoms out",
+            "cue": {
+              "focus": [],
+              "camera": "stay"
+            }
+          },
+          {
+            "at": "spring pushes",
+            "cue": {
+              "focus": [
+                "spring"
+              ],
+              "ghost": false,
+              "camera": "stay"
+            }
+          }
+        ]
+      },
+      {
+        "id": "speed",
+        "title": "Real speed",
+        "hold": 2.4,
+        "say": "In real life, all of that happens in about a twentieth of a second.",
+        "cue": {
+          "explode": 0,
+          "cut": false,
+          "focus": [],
+          "camera": "home",
+          "gauge": false,
+          "taps": {
+            "id": "press",
+            "count": 3,
+            "every": 0.55,
+            "duration": 0.16,
+            "at": "second",
+            "after": 0.7
+          }
+        }
+      },
+      {
+        "id": "outro",
+        "title": "Your turn",
+        "hold": 0.6,
+        "say": "Now it's your turn. Click Explore to take the switch apart yourself. When you're ready, take the Quiz to see what you've learned.",
+        "cue": {
+          "explode": 0.35,
+          "camera": "home",
+          "spin": true,
+          "focus": [],
+          "nudge": "explore"
+        },
+        "beats": [
+          {
+            "at": "take the quiz",
+            "cue": {
+              "nudge": "check",
+              "camera": "stay"
+            }
+          }
+        ]
+      }
+    ],
+    "musicHold": 1.5,
+    "musicFade": 4
+  }
+}
