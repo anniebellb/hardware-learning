@@ -9,6 +9,10 @@ Last worked on: 19 November 2026. How it works is in `how-things-work/references
 - `mech-switch.html` (the original, without the tutor) is unchanged.
 - The asset files from before the tutor work are kept in `docs/pre-tutor-backup/` (local copy; the `main` branch has it).
 
+## Code on GitHub
+
+Private repo: https://github.com/anniebellb/voice-tutor-3d-lessons. This project folder is that repo, checked out on `voice-tutor`, the default branch where tutor work continues. `main` is the lesson before the tutor; https://github.com/anniebellb/voice-tutor-3d-lessons/compare/main...voice-tutor shows everything the tutor added. Commit and push from this folder as the work goes on. Large pushes from this Mac sometimes arrive corrupted ("index-pack failed"); retrying works, and so does pushing big files in smaller pieces. Git leaves out `.env`, `.venv-align/`, `.claude/`, `docs/pre-tutor-backup/` and the DaVita concept page.
+
 ## Annie's feedback so far (all done)
 
 1. Show the questions and progress in the left panel, not the transcript.
