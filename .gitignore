@@ -6,6 +6,6 @@ __pycache__/
 *.pyc
 .DS_Store
 
-# kept locally, not shared: the pre-tutor copy (the main branch has it) and client material
+# kept locally, not shared: an old local backup and client material
 docs/pre-tutor-backup/
 docs/davita-dds-preceptor-concept.html
