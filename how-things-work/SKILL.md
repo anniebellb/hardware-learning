@@ -19,6 +19,8 @@ build/ ────────────────────────�
 - **narration/** is the ElevenLabs recording (one take of the whole script), its word timings, a music bed and a click.
 - **build_html.py** merges it all, validates every reference (including every narration phrase a beat is pinned to), and inlines engine, styles, content, model and audio into one file.
 
+A second finished device, with an opening overview, side-on camera, `slide` cues and an install animation, is `devices/amd-am5/` in the project repo (AMD Ryzen 7 7800X3D).
+
 The finished, approved example is `examples/mech-switch/` (a mechanical keyboard switch: 7 parts, a press action with a travel/force gauge, 4 quiz questions, an 8-scene 1:22 video with its narration, music and click). **Read its `model.py`, `teardown.json` and `narration/script.txt` first; match its structure and quality bar.** Rebuild it to see the target:
 
 ```bash
@@ -101,6 +103,10 @@ These came out of review with the skill's owner. Don't restyle them per device; 
 - **Video**: everything in `references/video.md` "Storyboard rules" and "Design decisions for the player": named = highlighted at the word, described motion = real motion, side views for thin moving parts, cutaways, start on the keyboard (slowly turning before play) and dive into the A key, one play button with a prompt, word-by-word captions with colored part names, chapter titles only in the sidebar, framing in the free space around overlays, gauge only where force and travel are discussed, no pop-up toasts, real-speed taps with clicks, end card with Explore on the left, music that fades out after the narration, every transition eased.
 - **Explore**: hint "Drag to rotate · Scroll to zoom · Click a part" at top centre; action buttons and the explode slider at the bottom; auto-rotate (one turn per ~40 s) until the first interaction; details card with color dot, "Part", name, description, stat tag. No "Watch: …" links.
 - **Quiz**: the parts list is hidden; a non-clickable stepper marks each question ✓/✗ by the first click; a wrong click names what was clicked, the second adds the hint, the third reveals the answer; next question zooms back out. Results: score ring, "3 of 4", a headline, Try again, a review list that highlights each answer.
+
+## Voice tutor (prototype)
+
+A build where the Quiz tab is a conversation with an ElevenLabs voice agent lives on the repo's `voice-tutor` branch (its agent script, prompt template and `references/tutor.md` are there). The engine, template and build script here already carry the tutor's code; it stays off unless a build passes `--tutor`.
 
 ## Reference files
 

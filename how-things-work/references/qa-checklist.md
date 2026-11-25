@@ -33,6 +33,9 @@ Jump around with `teardown.seek(seconds)` and screenshot at each beat; watch it 
 - [ ] Every beat: the thing named is highlighted with its labelled callout at that word; nothing else is lit; the motion that's described happens while it's said; thin moving parts are seen from the side.
 - [ ] The build is never under the caption bar or gauge when there's empty space for it; callout labels stay inside the free space and don't overlap.
 - [ ] Transitions: keyboard keys fade as solid shapes (no see-through insides), labels fade and glide (no jumping when one is added), ghosting fades, presses finish instead of snapping, no stall at the first cutaway.
+- [ ] Opens with what the device is for and how big it is; camera is side-on, so a big top part never hides what's named.
+- [ ] Every named part is easy to see: wider explode or a `slide` where it was buried; big parts step aside but stay on screen.
+- [ ] Labels: none overlap at any moment, named items land ~2 s apart, labels build up rather than swap, each dot sits on its piece (an L-shaped or hollow piece needs its own node for the label), stacks match the parts' order with no crossing leader lines.
 - [ ] Gauge only in the "all together" scene; no dark pop-up toasts anywhere in the video.
 - [ ] Real speed: three quick presses, each with one click.
 - [ ] Ending: Explore then Quiz pulse when named (three pulses each, then rest); the video reaches its end; end card shows Explore (left), Take the quiz, Watch again; music plays on briefly and fades out.
@@ -55,6 +58,11 @@ Jump around with `teardown.seek(seconds)` and screenshot at each beat; watch it 
 - [ ] Tab key reaches the mode switcher, list rows, eye toggles, slider, tools, video controls and quiz buttons; Space plays/pauses the video.
 
 ## Known bugs fixed before (regression watch)
+
+- Video stalled a second before the end: a re-encoded narration MP3 ended before the last word's timestamp. Pad it with ~0.6 s of silence.
+- Labels appeared ~50 px off and slid in: CSS `scale` on a transformed label scales its position too. Labels use `scale(var(--tw-pop))` at the end of their transform.
+- All labels jumped across the screen when one was added (the side was re-chosen every frame): labels keep their first side.
+- A part's object given `set_origin` without being joined first ended up at the scene origin and swung with its animation (kit `set_origin` reads a stale matrix on a fresh primitive): join first, or check the poster.
 
 - Model rendered tiny: framing measured before the fit scale propagated.
 - Camera framed a stale spot when a part was selected mid-explode-tween.

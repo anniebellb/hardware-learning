@@ -6,7 +6,7 @@
 <title>{{TITLE}}</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 {{STYLES}}
 </style>
@@ -78,6 +78,21 @@
         </div>
         <div class="tw-btns"><button class="tw-btn" id="tw-check-next" hidden>Next question</button></div>
       </section>
+
+      <section id="tw-tutor" class="tw-card" hidden>
+        <div id="tw-tut-intro">
+          <h2 id="tw-tut-title">Quiz with your tutor</h2>
+          <p id="tw-tut-text"></p>
+          <p class="tw-sub" id="tw-tut-note">Press Start conversation below the model. It uses your microphone; you can type instead.</p>
+          <div class="tw-feedback no" id="tw-tut-error" role="alert" hidden></div>
+        </div>
+        <div id="tw-tut-live" hidden>
+          <div class="tw-stepper" id="tw-tut-steps" role="img"></div>
+          <div class="tw-tut-score" id="tw-tut-score" hidden></div>
+          <div class="tw-tut-qs" id="tw-tut-qs" aria-live="polite"></div>
+          <div class="tw-tut-log" id="tw-tut-log" hidden></div>
+        </div>
+      </section>
     </div>
 
     <div class="tw-detail" id="tw-detail" aria-live="polite">
@@ -86,6 +101,10 @@
       <p class="tw-ddesc" id="tw-ddesc"></p>
       <span class="tw-stat" id="tw-dstat" hidden></span>
       <div class="tw-dhint" id="tw-dhint">Click a part on the model or in the list to isolate it.</div>
+    </div>
+    <div class="tw-detail tw-tsay" id="tw-tsay" aria-live="polite" hidden>
+      <div class="tw-kicker" id="tw-tsay-name">Tutor</div>
+      <div class="tw-tcap" id="tw-tcap"></div>
     </div>
   </aside>
 
@@ -137,6 +156,45 @@
         <button class="tw-vbtn" id="tw-vplay" aria-label="Play video"></button>
         <div class="tw-vtrack"><input type="range" id="tw-vscrub" min="0" max="1000" value="0" aria-label="Video position"><div class="tw-vticks" id="tw-vticks" aria-hidden="true"></div></div>
         <span class="tw-vtime" id="tw-vtime">0:00</span>
+      </div>
+    </div>
+    <div class="tw-bnotes" id="tw-bnotes" aria-live="polite"></div>
+    <svg class="tw-arrows" id="tw-arrows" aria-hidden="true"></svg>
+    <div class="tw-graph" id="tw-graph" hidden>
+      <div class="tw-graph-head"><span>Force as you press</span><b id="tw-graph-read"></b></div>
+      <svg id="tw-graph-svg" viewBox="0 0 270 150" role="img" aria-label="Force against key travel"></svg>
+    </div>
+    <div class="tw-qcard" id="tw-qcard" role="dialog" aria-labelledby="tw-qcard-q" hidden>
+      <div class="tw-qcard-kick" id="tw-qcard-kick">Quick check</div>
+      <h3 id="tw-qcard-q"></h3>
+      <div class="tw-qcard-opts" id="tw-qcard-opts"></div>
+      <p class="tw-qcard-note">Tap an answer, or say it.</p>
+    </div>
+    <div class="tw-chal" id="tw-chal" hidden>
+      <div class="tw-chal-kick" id="tw-chal-kick">Your turn</div>
+      <p id="tw-chal-text"></p>
+      <div class="tw-chal-press" id="tw-chal-press">
+        <span class="tw-elabel">Up</span>
+        <input type="range" id="tw-chal-range" min="0" max="40" value="0" aria-label="Key travel">
+        <span class="tw-elabel">Down</span>
+        <b id="tw-chal-mm">0.0 mm</b>
+        <button class="tw-btn" id="tw-chal-done">Done</button>
+      </div>
+      <div class="tw-chal-count" id="tw-chal-count"></div>
+    </div>
+    <div class="tw-tfind" id="tw-tfind" hidden>Click the part on the model, or say it</div>
+    <div class="tw-tbar" id="tw-tbar" data-mode="idle" hidden>
+      <div class="tw-tctl">
+        <button class="tw-btn tw-tgo" id="tw-tut-go">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Start conversation</button>
+        <button class="tw-link tw-ttype" id="tw-tut-type">Type instead</button>
+        <span class="tw-orb" id="tw-orb" aria-hidden="true"><i></i></span>
+        <span class="tw-tstate" id="tw-tstate" role="status">Connecting</span>
+        <form class="tw-tform" id="tw-tform"><input id="tw-tinput" type="text" placeholder="Ask your tutor anything" aria-label="Type to your tutor" autocomplete="off" enterkeyhint="send">
+          <button class="tw-tsend" aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
+        <button class="tw-tbtn" id="tw-tmic" aria-pressed="false" aria-label="Mute microphone" title="Mute microphone">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="tw-slash" d="M4 4l16 16"/></svg><span id="tw-tmic-label">Mute</span></button>
+        <button class="tw-tbtn end" id="tw-tend">End</button>
       </div>
     </div>
     <div class="tw-loader" id="tw-loader"><div class="tw-spin"></div><div id="tw-loader-text">Loading 3D model</div></div>

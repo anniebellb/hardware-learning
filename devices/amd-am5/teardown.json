@@ -1,0 +1,1057 @@
+{
+ "id": "amd-am5",
+ "title": "AMD Ryzen 7 7800X3D",
+ "category": "Processors",
+ "badge": "AM5 desktop processor",
+ "overview": "A desktop processor in its AM5 socket, under a cooler. Two chips sit under a metal lid on a 40 mm package. Its 1,718 gold pads press onto 1,718 spring pins in the socket, a load plate clamps it down, and the cooler carries its heat away.",
+ "model": {
+  "fit": 1.5
+ },
+ "camera": {
+  "direction": [
+   1,
+   0.45,
+   1.6
+  ]
+ },
+ "parts": [
+  {
+   "id": "cooler",
+   "name": "CPU Cooler",
+   "color": "#38BDF8",
+   "stat": "Not in the box",
+   "desc": "A heatsink and fan that carry the chip's heat away. Heat pipes move it into aluminum fins, the fan blows air through them, and clips hook onto the brackets. The 7800X3D ships without one; AMD recommends a liquid cooler."
+  },
+  {
+   "id": "paste",
+   "name": "Thermal Paste",
+   "color": "#A78BFA",
+   "stat": "Pea-sized dot",
+   "desc": "A thin layer between the lid and the cooler. It fills microscopic gaps so heat moves across well. A pea-sized dot is enough: the cooler's pressure spreads it."
+  },
+  {
+   "id": "ihs",
+   "name": "Heat Spreader (IHS)",
+   "color": "#F59E0B",
+   "stat": "AM5 shape",
+   "desc": "The chip's metal lid. It protects the dies and spreads their heat to the cooler. Its notched outline is unique to AM5 chips; the notches make room for capacitors."
+  },
+  {
+   "id": "ccd",
+   "name": "Compute Die (CCD)",
+   "color": "#EF4444",
+   "stat": "8 cores · 5 nm",
+   "desc": "The 8 Zen 4 cores, made on TSMC 5 nm. A 64 MB cache die is stacked on top (AMD 3D V-Cache), bringing L3 cache to 96 MB, which is what makes this chip fast in games."
+  },
+  {
+   "id": "iod",
+   "name": "I/O Die (IOD)",
+   "color": "#F97316",
+   "stat": "6 nm",
+   "desc": "The second chip under the lid. It handles memory, USB, PCIe and the built-in graphics connections. Made on TSMC 6 nm."
+  },
+  {
+   "id": "substrate",
+   "name": "Substrate",
+   "color": "#22C55E",
+   "stat": "40 x 40 mm",
+   "desc": "The green circuit board the dies sit on. It routes signals from the dies to the pads underneath. Notches in its sides and a gold triangle on one corner make it fit the socket only one way."
+  },
+  {
+   "id": "pads",
+   "name": "Contact Pads",
+   "color": "#EAB308",
+   "stat": "1,718 contacts",
+   "desc": "Flat gold pads on the bottom of the chip. Each one presses onto a pin in the socket. The chip itself has no pins."
+  },
+  {
+   "id": "socket",
+   "name": "AM5 Socket",
+   "color": "#2DD4BF",
+   "stat": "LGA 1718",
+   "desc": "The slot the processor sits in. It holds 1,718 delicate spring pins that touch the chip's pads, and a triangle at its top-left corner shows which way the chip goes."
+  },
+  {
+   "id": "load_plate",
+   "name": "Load Plate",
+   "color": "#FB7185",
+   "desc": "The hinged metal frame that clamps the processor down evenly, so every pad presses onto its pin."
+  },
+  {
+   "id": "lever",
+   "name": "Load Lever",
+   "color": "#E879F9",
+   "desc": "The bent metal arm that locks the load plate shut. It tucks under a hook on the socket frame."
+  },
+  {
+   "id": "brackets",
+   "name": "Cooler Brackets",
+   "color": "#94A3B8",
+   "desc": "Black plastic brackets above and below the socket. The cooler's clips hook onto them."
+  },
+  {
+   "id": "motherboard",
+   "name": "Motherboard",
+   "color": "#60A5FA",
+   "desc": "The main circuit board. It connects the processor to memory, storage, graphics and power, and its CPU_FAN header powers the cooler's fan."
+  }
+ ],
+ "actions": [
+  {
+   "id": "install",
+   "label": "Install the CPU",
+   "duration": 9,
+   "tracks": [
+    {
+     "parts": [
+      "cooler"
+     ],
+     "prop": "position",
+     "axis": "y",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       45
+      ],
+      [
+       0.9,
+       45
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "cooler"
+     ],
+     "prop": "position",
+     "axis": "x",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       0.08,
+       95
+      ],
+      [
+       0.9,
+       95
+      ],
+      [
+       1,
+       0
+      ]
+     ]
+    },
+    {
+     "nodes": [
+      "Load_Lever_Handle"
+     ],
+     "prop": "rotation",
+     "axis": "x",
+     "keys": [
+      [
+       0.08,
+       0
+      ],
+      [
+       0.18,
+       105
+      ],
+      [
+       0.72,
+       105
+      ],
+      [
+       0.82,
+       0
+      ]
+     ]
+    },
+    {
+     "nodes": [
+      "Load_Plate"
+     ],
+     "prop": "rotation",
+     "axis": "x",
+     "keys": [
+      [
+       0.18,
+       0
+      ],
+      [
+       0.28,
+       -110
+      ],
+      [
+       0.62,
+       -110
+      ],
+      [
+       0.72,
+       0
+      ]
+     ]
+    },
+    {
+     "parts": [
+      "pads",
+      "substrate",
+      "ccd",
+      "iod",
+      "ihs",
+      "paste"
+     ],
+     "prop": "position",
+     "axis": "y",
+     "keys": [
+      [
+       0.28,
+       0
+      ],
+      [
+       0.34,
+       34
+      ],
+      [
+       0.4,
+       34
+      ],
+      [
+       0.54,
+       0
+      ]
+     ]
+    }
+   ],
+   "events": [
+    {
+     "t": 0.18,
+     "text": "Lever up: press it out from its hook and swing it up"
+    },
+    {
+     "t": 0.28,
+     "text": "Load plate open"
+    },
+    {
+     "t": 0.54,
+     "text": "Triangles matched, lowered straight down onto the pins"
+    },
+    {
+     "t": 0.82,
+     "text": "Plate closed, lever locked: the CPU is clamped evenly"
+    },
+    {
+     "t": 1.0,
+     "text": "Cooler clipped onto the brackets"
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "label": "Spin the fan",
+   "duration": 3,
+   "tracks": [
+    {
+     "nodes": [
+      "Cooler_Fan"
+     ],
+     "prop": "rotation",
+     "axis": "y",
+     "keys": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       -1440
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "checkExplode": 0.85,
+ "checks": [
+  {
+   "prompt": "Which part holds the processor's eight cores?",
+   "answer": "ccd",
+   "hint": "It's one of the two chips under the lid, the one with a second chip stacked on top."
+  },
+  {
+   "prompt": "Which part do the socket's pins press against?",
+   "answer": "pads",
+   "hint": "Look for the gold grid on the bottom of the chip."
+  },
+  {
+   "prompt": "Which part clamps the processor evenly onto the pins?",
+   "answer": "load_plate",
+   "hint": "It's the hinged metal frame around the chip."
+  },
+  {
+   "prompt": "Which part fills tiny gaps so heat reaches the cooler?",
+   "answer": "paste",
+   "hint": "It's the thin gray layer just under the cooler."
+  },
+  {
+   "prompt": "Which part handles memory, USB and PCIe?",
+   "answer": "iod",
+   "hint": "It's the larger of the two chips under the lid."
+  }
+ ],
+ "video": {
+  "voice": "ElevenLabs · Quentin - Narrator and Educator · English · stability ~80%",
+  "musicVolume": 0.12,
+  "musicHold": 1.5,
+  "musicFade": 4,
+  "terms": {
+   "cooler": [
+    "cooler",
+    "fan",
+    "fins",
+    "cable"
+   ],
+   "paste": [
+    "thermal paste",
+    "paste"
+   ],
+   "ihs": [
+    "heat spreader",
+    "lid"
+   ],
+   "ccd": [
+    "compute die",
+    "3D V-Cache",
+    "cores"
+   ],
+   "iod": [
+    "I/O die"
+   ],
+   "substrate": [
+    "substrate"
+   ],
+   "pads": [
+    "gold pads",
+    "pads"
+   ],
+   "socket": [
+    "socket",
+    "pins"
+   ],
+   "load_plate": [
+    "load plate",
+    "plate"
+   ],
+   "lever": [
+    "lever"
+   ],
+   "brackets": [
+    "brackets"
+   ],
+   "motherboard": [
+    "header",
+    "board"
+   ]
+  },
+  "scenes": [
+   {
+    "id": "intro",
+    "title": "Overview",
+    "lead": 0.8,
+    "say": "This is AMD's Ryzen 7 7800X3D: a desktop processor built for gaming. It's the brain of the PC: it runs every instruction, from opening a browser to running a game. The whole chip is only 40 millimeters across, about an inch and a half. It sits in an AM5 socket, with a cooler on top. Let's take it apart.",
+    "cue": {
+     "explode": 0,
+     "camera": "home",
+     "spin": true,
+     "focus": []
+    },
+    "beats": [
+     {
+      "at": "the whole chip",
+      "cue": {
+       "focus": [
+        {
+         "part": "ihs",
+         "label": "Ryzen 7 7800X3D · 40 mm"
+        }
+       ],
+       "frame": [
+        "ihs",
+        "substrate",
+        "socket"
+       ],
+       "view": [
+        0.8,
+        0.5,
+        1
+       ],
+       "camera": "focus",
+       "spin": false
+      }
+     },
+     {
+      "at": "an AM5 socket",
+      "cue": {
+       "focus": [
+        {
+         "part": "ihs",
+         "label": "Ryzen 7 7800X3D · 40 mm"
+        },
+        {
+         "part": "socket",
+         "label": "AM5 socket"
+        }
+       ],
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "a cooler on top",
+      "cue": {
+       "focus": [
+        {
+         "part": "ihs",
+         "label": "Ryzen 7 7800X3D · 40 mm"
+        },
+        {
+         "part": "socket",
+         "label": "AM5 socket"
+        },
+        {
+         "part": "cooler",
+         "label": "Cooler"
+        }
+       ],
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "take it apart",
+      "cue": {
+       "focus": [],
+       "explode": 0.6,
+       "camera": "home",
+       "spin": true
+      }
+     }
+    ]
+   },
+   {
+    "id": "cooler",
+    "title": "The cooler",
+    "say": "On top is the cooler. Its fan pushes air down through aluminum fins. A cable plugs into the CPU fan header, so the board can power the fan.",
+    "cue": {
+     "explode": 0.6,
+     "focus": [
+      {
+       "part": "cooler",
+       "label": "Cooler"
+      }
+     ],
+     "frame": [
+      "cooler",
+      {
+       "node": "Fan_Header"
+      }
+     ],
+     "view": [
+      0.8,
+      0.5,
+      1
+     ]
+    },
+    "beats": [
+     {
+      "at": "its fan",
+      "cue": {
+       "focus": [
+        {
+         "node": "Cooler_Fan",
+         "label": "Fan"
+        }
+       ],
+       "camera": "stay",
+       "action": {
+        "id": "fan",
+        "sync": [
+         [
+          0,
+          "its fan"
+         ],
+         [
+          1,
+          "aluminum fins"
+         ]
+        ]
+       }
+      }
+     },
+     {
+      "at": "aluminum fins",
+      "cue": {
+       "focus": [
+        {
+         "node": "Cooler_Fan",
+         "label": "Fan"
+        },
+        {
+         "node": "Cooler_Fins",
+         "label": "Aluminum fins"
+        }
+       ],
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "a cable",
+      "cue": {
+       "focus": [
+        {
+         "node": "Cooler_Fan",
+         "label": "Fan"
+        },
+        {
+         "node": "Cooler_Fins",
+         "label": "Aluminum fins"
+        },
+        {
+         "node": "Fan_Cable",
+         "label": "Fan cable"
+        },
+        {
+         "node": "Fan_Header",
+         "label": "CPU fan header"
+        }
+       ],
+       "camera": "stay",
+       "action": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "paste",
+    "title": "Thermal paste",
+    "say": "Between the cooler and the chip, a thin layer of thermal paste fills tiny gaps. That way, heat flows up into the cooler.",
+    "cue": {
+     "explode": 0.85,
+     "focus": [
+      {
+       "part": "paste",
+       "label": "Thermal paste"
+      }
+     ],
+     "frame": [
+      "paste"
+     ],
+     "view": [
+      0.75,
+      0.6,
+      1
+     ],
+     "slide": {
+      "paste": [
+       40,
+       12,
+       45
+      ]
+     }
+    },
+    "beats": [
+     {
+      "at": "heat flows",
+      "cue": {
+       "focus": [
+        {
+         "part": "paste",
+         "label": "Thermal paste"
+        },
+        {
+         "part": "cooler",
+         "label": "Cooler"
+        }
+       ],
+       "current": true,
+       "camera": "stay",
+       "slide": {
+        "paste": [
+         40,
+         12,
+         45
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "lid",
+    "title": "The heat spreader",
+    "say": "Under the paste is the heat spreader, the chip's metal lid. Its notched shape is unique to AM5. Tiny capacitors sit in the notches.",
+    "cue": {
+     "explode": 0.85,
+     "focus": [
+      {
+       "part": "ihs",
+       "label": "Heat spreader"
+      }
+     ],
+     "frame": [
+      "ihs",
+      "substrate"
+     ],
+     "view": [
+      0.6,
+      0.75,
+      1
+     ]
+    },
+    "beats": [
+     {
+      "at": "tiny capacitors",
+      "cue": {
+       "focus": [
+        {
+         "part": "ihs",
+         "label": "Heat spreader"
+        },
+        {
+         "node": "Capacitors",
+         "label": "Capacitors"
+        }
+       ],
+       "camera": "stay"
+      }
+     }
+    ]
+   },
+   {
+    "id": "dies",
+    "title": "Two chips inside",
+    "say": "Lift the lid, and there are two chips. The compute die holds the eight Zen 4 cores. Stacked on top is an extra 64 megabytes of cache, called 3D V-Cache. The second chip, the I/O die, handles memory, USB and PCIe.",
+    "cue": {
+     "explode": 1,
+     "focus": [
+      {
+       "part": "ihs",
+       "label": "Heat spreader"
+      }
+     ],
+     "frame": [
+      "ihs",
+      "ccd",
+      "iod"
+     ],
+     "view": [
+      0.55,
+      0.7,
+      1
+     ]
+    },
+    "beats": [
+     {
+      "at": "two chips",
+      "cue": {
+       "focus": [
+        {
+         "part": "ccd",
+         "label": "Compute die"
+        },
+        {
+         "part": "iod",
+         "label": "I/O die"
+        }
+       ],
+       "frame": [
+        "ccd",
+        "iod"
+       ],
+       "camera": "focus",
+       "slide": {
+        "ccd": [
+         50,
+         8,
+         6
+        ],
+        "iod": [
+         50,
+         8,
+         6
+        ]
+       },
+       "view": [
+        0.5,
+        0.75,
+        1
+       ]
+      }
+     },
+     {
+      "at": "stacked on top",
+      "cue": {
+       "focus": [
+        {
+         "part": "ccd",
+         "label": "Compute die"
+        },
+        {
+         "node": "VCache_Die",
+         "label": "3D V-Cache"
+        }
+       ],
+       "camera": "stay",
+       "slide": {
+        "ccd": [
+         50,
+         8,
+         6
+        ],
+        "iod": [
+         50,
+         8,
+         6
+        ]
+       }
+      }
+     },
+     {
+      "at": "the I/O die",
+      "cue": {
+       "focus": [
+        {
+         "part": "iod",
+         "label": "I/O die"
+        }
+       ],
+       "camera": "stay",
+       "slide": {
+        "ccd": [
+         50,
+         8,
+         6
+        ],
+        "iod": [
+         50,
+         8,
+         6
+        ]
+       }
+      }
+     }
+    ]
+   },
+   {
+    "id": "substrate",
+    "title": "Substrate and pads",
+    "say": "Both dies sit on the green substrate. It carries their signals down to gold pads underneath. The chip itself has no pins.",
+    "cue": {
+     "explode": 1,
+     "focus": [
+      {
+       "part": "substrate",
+       "label": "Substrate"
+      }
+     ],
+     "frame": [
+      "substrate",
+      "pads"
+     ],
+     "view": [
+      0.8,
+      0.5,
+      1
+     ]
+    },
+    "beats": [
+     {
+      "at": "gold pads",
+      "cue": {
+       "focus": [
+        {
+         "part": "substrate",
+         "label": "Substrate"
+        },
+        {
+         "part": "pads",
+         "label": "Gold pads"
+        }
+       ],
+       "current": true,
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "has no pins",
+      "cue": {
+       "focus": [
+        {
+         "part": "pads",
+         "label": "Gold pads"
+        }
+       ],
+       "current": false,
+       "camera": "stay"
+      }
+     }
+    ]
+   },
+   {
+    "id": "socket",
+    "title": "The socket",
+    "say": "The pins are in the socket instead. 1,718 tiny springs press up against those pads. A small triangle on the chip's corner matches one on the socket. So it only fits one way.",
+    "cue": {
+     "explode": 0.85,
+     "focus": [
+      {
+       "part": "socket",
+       "label": "AM5 socket"
+      }
+     ],
+     "frame": [
+      "socket",
+      "pads"
+     ],
+     "view": [
+      0.6,
+      0.85,
+      1
+     ]
+    },
+    "beats": [
+     {
+      "at": "tiny springs",
+      "cue": {
+       "focus": [
+        {
+         "node": "Socket_Pins",
+         "label": "1,718 spring pins"
+        },
+        {
+         "part": "pads",
+         "label": "Gold pads"
+        }
+       ],
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "a small triangle",
+      "cue": {
+       "explode": 0.5,
+       "slide": {
+        "substrate": [
+         52,
+         -14,
+         10
+        ],
+        "pads": [
+         52,
+         -14,
+         10
+        ],
+        "ccd": [
+         52,
+         -14,
+         10
+        ],
+        "iod": [
+         52,
+         -14,
+         10
+        ],
+        "ihs": [
+         52,
+         -14,
+         10
+        ],
+        "paste": [
+         52,
+         -14,
+         10
+        ]
+       },
+       "focus": [
+        {
+         "node": "CPU_Triangle",
+         "label": "Triangle on the chip"
+        },
+        {
+         "node": "Socket_Triangle",
+         "label": "Triangle on the socket"
+        }
+       ],
+       "frame": [
+        "substrate",
+        "socket"
+       ],
+       "view": [
+        0.25,
+        1.2,
+        1
+       ],
+       "camera": "focus"
+      }
+     }
+    ]
+   },
+   {
+    "id": "install",
+    "title": "Putting it in",
+    "say": "To install it, swing up the lever and open the load plate. Lower the chip straight down onto the pins. Close the plate, then lock the lever. Finally, the cooler clips back onto the black brackets.",
+    "cue": {
+     "explode": 0,
+     "focus": [
+      {
+       "node": "Load_Lever_Handle",
+       "label": "Load lever"
+      },
+      {
+       "part": "load_plate",
+       "label": "Load plate"
+      }
+     ],
+     "frame": [
+      "socket",
+      "load_plate",
+      "lever",
+      "substrate"
+     ],
+     "view": [
+      0.9,
+      0.5,
+      1.1
+     ],
+     "action": {
+      "id": "install",
+      "sync": [
+       [
+        0,
+        "to install it"
+       ],
+       [
+        0.08,
+        "swing up"
+       ],
+       [
+        0.18,
+        "and open"
+       ],
+       [
+        0.28,
+        "load plate"
+       ],
+       [
+        0.4,
+        "lower the chip"
+       ],
+       [
+        0.54,
+        "onto the pins"
+       ],
+       [
+        0.62,
+        "close the plate"
+       ],
+       [
+        0.72,
+        "then lock"
+       ],
+       [
+        0.82,
+        "finally"
+       ],
+       [
+        0.9,
+        "clips back"
+       ],
+       [
+        1,
+        "black brackets"
+       ]
+      ]
+     }
+    },
+    "beats": [
+     {
+      "at": "lower the chip",
+      "cue": {
+       "focus": [
+        {
+         "node": "Load_Lever_Handle",
+         "label": "Load lever"
+        },
+        {
+         "part": "load_plate",
+         "label": "Load plate"
+        },
+        {
+         "part": "substrate",
+         "label": "Processor"
+        }
+       ],
+       "camera": "stay"
+      }
+     },
+     {
+      "at": "the cooler clips",
+      "cue": {
+       "focus": [
+        {
+         "part": "cooler",
+         "label": "Cooler"
+        },
+        {
+         "part": "brackets",
+         "label": "Brackets"
+        }
+       ],
+       "frame": [
+        "cooler",
+        "brackets",
+        "socket"
+       ],
+       "view": [
+        0.9,
+        0.45,
+        1.1
+       ],
+       "camera": "focus"
+      }
+     }
+    ]
+   },
+   {
+    "id": "outro",
+    "title": "Your turn",
+    "hold": 0.6,
+    "say": "Now it's your turn. Click Explore to take the processor apart yourself. When you're ready, take the Quiz to see what you've learned.",
+    "cue": {
+     "explode": 0.35,
+     "camera": "home",
+     "spin": true,
+     "focus": [],
+     "nudge": "explore"
+    },
+    "beats": [
+     {
+      "at": "take the quiz",
+      "cue": {
+       "nudge": "check",
+       "camera": "stay"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

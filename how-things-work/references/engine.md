@@ -111,6 +111,9 @@ glTF is Y-up. Blender `(x, y, z)` becomes glTF `(x, z, -y)`: Blender up (+Z) is 
 - The explode slider reframes the whole model while nothing is selected.
 - Picking: ray hits plus `pickBox` boxes, sorted by distance; while a part is focused, ghosted parts are skipped when something solid is behind them.
 - The Quiz hides the parts list and hover labels; results score first-click answers.
+- Pressing an action button in Explore while a part is selected clears the selection and returns to the home view, so the whole device shows solid while it moves.
+- Video cues can `slide` parts sideways (`{ partId: [x, y, z] }`, model units, glTF axes); slides ease in and out and are dropped on leaving the video. See video.md.
+- Callout labels never overlap: they grow in place, keep the side they first appeared on, stack in the order of their parts on screen, and steer around a label that is still fading out.
 - Ghosting and highlights fade (~0.35 s) instead of switching, in every mode.
 - Rendering pauses while the tab is hidden; auto-rotate is timed in real seconds, so it runs at the same speed on 60 and 120 Hz screens.
 
