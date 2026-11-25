@@ -11,7 +11,7 @@ Last worked on: 19 November 2026. How it works is in `how-things-work/references
 
 ## Code on GitHub
 
-Private repo: https://github.com/anniebellb/voice-tutor-3d-lessons. This project folder is that repo, checked out on `voice-tutor`, the default branch where tutor work continues. `main` is the lesson before the tutor; https://github.com/anniebellb/voice-tutor-3d-lessons/compare/main...voice-tutor shows everything the tutor added. Commit and push from this folder as the work goes on. Large pushes from this Mac sometimes arrive corrupted ("index-pack failed"); retrying works, and so does pushing big files in smaller pieces. Git leaves out `.env`, `.venv-align/`, `.claude/`, `docs/pre-tutor-backup/` and the DaVita concept page.
+Private repo: https://github.com/anniebellb/hardware-learning. This project folder is that repo, checked out on `voice-tutor`, the branch where tutor work continues. `main` holds the lessons and the skill without the tutor; https://github.com/anniebellb/hardware-learning/compare/main...voice-tutor shows everything the tutor added. Commit and push from this folder as the work goes on. Large pushes from this Mac sometimes arrive corrupted ("index-pack failed"); retrying works, and so does pushing big files in smaller pieces. Git leaves out `.env`, `.venv-align/`, `.claude/`, `docs/pre-tutor-backup/` and the DaVita concept page.
 
 ## Annie's feedback so far (all done)
 
