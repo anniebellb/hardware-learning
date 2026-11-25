@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AM5 CPU Build</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = { darkMode: 'media', theme: { extend: { colors: {
+  background: 'rgb(var(--background) / <alpha-value>)', foreground: 'rgb(var(--foreground) / <alpha-value>)',
+  muted: { DEFAULT: 'rgb(var(--muted) / <alpha-value>)', foreground: 'rgb(var(--muted-foreground) / <alpha-value>)' },
+  primary: { DEFAULT: 'rgb(var(--primary) / <alpha-value>)', foreground: 'rgb(var(--primary-foreground) / <alpha-value>)' },
+  card: { DEFAULT: 'rgb(var(--card) / <alpha-value>)', foreground: 'rgb(var(--card-foreground) / <alpha-value>)' },
+  border: 'rgb(var(--border) / <alpha-value>)', ring: 'rgb(var(--ring) / <alpha-value>)' } } } };
+</script>
+<style>
+  :root { --background: 255 255 255; --foreground: 29 29 31; --muted: 233 233 237; --muted-foreground: 110 110 115;
+    --primary: 0 113 227; --primary-foreground: 255 255 255; --card: 255 255 255; --card-foreground: 29 29 31; --border: 210 210 215; --ring: 0 113 227; }
+  @media (prefers-color-scheme: dark) { :root { --background: 0 0 0; --foreground: 245 245 247; --muted: 28 28 30; --muted-foreground: 161 161 166;
+    --primary: 41 151 255; --primary-foreground: 255 255 255; --card: 44 44 46; --card-foreground: 245 245 247; --border: 72 72 74; --ring: 41 151 255; } }
+  html, body { margin: 0; background: rgb(var(--background)); color: rgb(var(--foreground));
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Arial, sans-serif; }
+</style>
+</head>
+<body><div id="root"></div><script>/*BUNDLE*/</script></body>
+</html>

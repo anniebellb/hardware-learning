@@ -1,0 +1,238 @@
+{
+  "units": "mm",
+  "upAxis": "Y",
+  "parts": {
+    "motherboard": {
+      "nodes": [
+        "Motherboard",
+        "Fan_Header"
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    "socket": {
+      "nodes": [
+        "Socket",
+        "Socket_Pins",
+        "Socket_Triangle"
+      ],
+      "explode": [
+        0,
+        0,
+        0
+      ]
+    },
+    "load_plate": {
+      "nodes": [
+        "Load_Plate"
+      ],
+      "explode": [
+        0,
+        12,
+        0
+      ]
+    },
+    "lever": {
+      "nodes": [
+        "Load_Lever_Handle"
+      ],
+      "explode": [
+        0,
+        12,
+        4
+      ]
+    },
+    "brackets": {
+      "nodes": [
+        "Cooler_Brackets"
+      ],
+      "explode": [
+        0,
+        6,
+        0
+      ]
+    },
+    "pads": {
+      "nodes": [
+        "Contact_Pads"
+      ],
+      "explode": [
+        0,
+        26,
+        0
+      ]
+    },
+    "substrate": {
+      "nodes": [
+        "tmp_sub",
+        "Capacitors",
+        "CPU_Triangle"
+      ],
+      "explode": [
+        0,
+        38,
+        0
+      ]
+    },
+    "ccd": {
+      "nodes": [
+        "CCD_Die",
+        "VCache_Die",
+        "Structural_Silicon"
+      ],
+      "explode": [
+        0,
+        54,
+        0
+      ]
+    },
+    "iod": {
+      "nodes": [
+        "IO_Die"
+      ],
+      "explode": [
+        0,
+        54,
+        0
+      ]
+    },
+    "ihs": {
+      "nodes": [
+        "Heat_Spreader"
+      ],
+      "explode": [
+        0,
+        74,
+        0
+      ]
+    },
+    "paste": {
+      "nodes": [
+        "Thermal_Paste"
+      ],
+      "explode": [
+        0,
+        96,
+        0
+      ]
+    },
+    "cooler": {
+      "nodes": [
+        "Cooler_Base",
+        "Cooler_Fins",
+        "Cooler_Fan_Frame",
+        "Cooler_Fan",
+        "Cooler_Clips",
+        "Fan_Cable"
+      ],
+      "explode": [
+        0,
+        120,
+        0
+      ]
+    }
+  },
+  "nodes": {
+    "Motherboard": {
+      "part": "motherboard",
+      "tris": 4596
+    },
+    "Fan_Header": {
+      "part": "motherboard",
+      "tris": 236
+    },
+    "Socket": {
+      "part": "socket",
+      "tris": 700
+    },
+    "Socket_Pins": {
+      "part": "socket",
+      "tris": 3528
+    },
+    "Socket_Triangle": {
+      "part": "socket",
+      "tris": 8
+    },
+    "Load_Plate": {
+      "part": "load_plate",
+      "tris": 492
+    },
+    "Load_Lever_Handle": {
+      "part": "lever",
+      "tris": 180
+    },
+    "Cooler_Brackets": {
+      "part": "brackets",
+      "tris": 1120
+    },
+    "Contact_Pads": {
+      "part": "pads",
+      "tris": 3540
+    },
+    "tmp_sub": {
+      "part": "substrate",
+      "tris": 268
+    },
+    "Capacitors": {
+      "part": "substrate",
+      "tris": 288
+    },
+    "CPU_Triangle": {
+      "part": "substrate",
+      "tris": 8
+    },
+    "CCD_Die": {
+      "part": "ccd",
+      "tris": 188
+    },
+    "VCache_Die": {
+      "part": "ccd",
+      "tris": 188
+    },
+    "Structural_Silicon": {
+      "part": "ccd",
+      "tris": 24
+    },
+    "IO_Die": {
+      "part": "iod",
+      "tris": 188
+    },
+    "Heat_Spreader": {
+      "part": "ihs",
+      "tris": 9608
+    },
+    "Thermal_Paste": {
+      "part": "paste",
+      "tris": 188
+    },
+    "Cooler_Base": {
+      "part": "cooler",
+      "tris": 4568
+    },
+    "Cooler_Fins": {
+      "part": "cooler",
+      "tris": 324
+    },
+    "Cooler_Fan_Frame": {
+      "part": "cooler",
+      "tris": 448
+    },
+    "Cooler_Fan": {
+      "part": "cooler",
+      "tris": 1472
+    },
+    "Cooler_Clips": {
+      "part": "cooler",
+      "tris": 60
+    },
+    "Fan_Cable": {
+      "part": "cooler",
+      "tris": 1404
+    }
+  },
+  "triangles": 33624,
+  "bytes": 1199268
+}
