@@ -19,6 +19,8 @@ build/ ────────────────────────�
 - **narration/** is the ElevenLabs recording (one take of the whole script), its word timings, a music bed and a click.
 - **build_html.py** merges it all, validates every reference (including every narration phrase a beat is pinned to), and inlines engine, styles, content, model and audio into one file.
 
+A second finished device, with an opening overview, side-on camera, `slide` cues and an install animation, is `devices/amd-am5/` in the project repo (AMD Ryzen 7 7800X3D).
+
 The finished, approved example is `examples/mech-switch/` (a mechanical keyboard switch: 7 parts, a press action with a travel/force gauge, 4 quiz questions, an 8-scene 1:22 video with its narration, music and click). **Read its `model.py`, `teardown.json` and `narration/script.txt` first; match its structure and quality bar.** Rebuild it to see the target:
 
 ```bash

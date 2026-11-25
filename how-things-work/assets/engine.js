@@ -24,7 +24,7 @@ const S = {
   hidden: new Set(), xray: false,
   mode: 'explore', tour: 0,
   check: { i: 0, tries: 0, firstTry: 0, solved: false },
-  action: null, fly: null, hintGone: false, cue: null, pull: {},
+  action: null, fly: null, hintGone: false, cue: null, pull: {}, slide: {},
   pulse: new Map(),  // node name -> start time: pieces glowing because the tutor just named or pointed at them
 };
 // Video and tutor both direct the model with cues: focus + callouts instead of the learner's own selection.
@@ -195,9 +195,14 @@ function applyTracks(tracks, t) {
 // S.pull: parts pulled out on their own (the tutor's pull_out) while the rest stays where the explode puts it.
 // goal: measure where pulls are heading rather than where they are mid-tween (for framing).
 const pullOf = (pid, goal) => { const P = S.pull[pid]; return P ? (goal ? P.to : P.v) : 0; };
+// S.slide: a video cue can slide parts sideways ({ partId: [x, y, z] } in model units) so a piece hidden in the
+// stack comes out where it can be seen; parts not named slide back. Eased like pulls; framing uses the target.
+const _slv = new THREE.Vector3();
+const slideOf = (pid, goal) => { const P = S.slide[pid]; return P ? _slv.copy(P.from).lerp(P.to, goal ? 1 : P.e) : null; };
 function applyTransforms(explode = S.explode, goal = false) {
   for (const [name, n] of Object.entries(nodes)) {
     n.obj.position.copy(n.pos).addScaledVector(n.off, Math.max(explode, pullOf(n.part, goal)));
+    const sl = slideOf(n.part, goal); if (sl) n.obj.position.add(sl);
     const d = deltas.get(name);
     if (d) {
       n.obj.position.add(d.p);
@@ -375,6 +380,22 @@ function pullParts(map, ms = 1100) {
     S.pull[pid] = { v, from: v, to, start: now, ms: REDUCED ? 0 : ms };
   }
 }
+function slideParts(map = {}, ms = 1300) {
+  const now = performance.now(), zero = new THREE.Vector3();
+  for (const pid of new Set([...Object.keys(S.slide), ...Object.keys(map)])) {
+    const to = map[pid] ? new THREE.Vector3(...map[pid]) : zero.clone(), P = S.slide[pid];
+    const cur = P ? P.from.clone().lerp(P.to, P.e) : zero.clone();
+    if (P && P.to.equals(to)) continue;
+    S.slide[pid] = { from: cur, to, e: 0, start: now, ms: REDUCED ? 0 : ms };
+  }
+}
+function stepSlide(now) {
+  for (const [pid, P] of Object.entries(S.slide)) {
+    const u = P.ms ? Math.min(1, (now - P.start) / P.ms) : 1;
+    P.e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+    if (u >= 1 && P.to.lengthSq() === 0) delete S.slide[pid];
+  }
+}
 const clearPulls = (ms) => pullParts(Object.fromEntries(Object.keys(S.pull).map(pid => [pid, 0])), ms);
 function stepPull(now) {
   for (const [pid, P] of Object.entries(S.pull)) {
@@ -547,6 +568,7 @@ function setMode(mode) {
   });
   for (const m of ['video', 'try', 'explore', 'tour', 'check', 'tutor']) $(`tw-${m}`).hidden = m !== mode;
   stage.classList.toggle('tw-in-video', mode === 'video');
+  if (mode !== 'video' && mode !== 'tutor') S.slide = {};  // Explore and the Quiz show the plain stack
   stage.classList.toggle('tw-in-tutor', mode === 'tutor');
   if (TU) { $('tw-tbar').hidden = mode !== 'tutor'; if (mode !== 'tutor') tutorLeave(); }
   fitView();
@@ -740,7 +762,13 @@ function buildPanel() {
   const acts = $('tw-actions');
   acts.hidden = !(cfg.actions?.length);
   acts.innerHTML = (cfg.actions || []).map(a => `<button class="tw-action" data-id="${a.id}"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>${esc(a.label)}</button>`).join('');
-  acts.addEventListener('click', e => { const b = e.target.closest('.tw-action'); if (b) { learnerTookOver(); play(b.dataset.id); } });
+  acts.addEventListener('click', e => {
+    const b = e.target.closest('.tw-action'); if (!b) return;
+    learnerTookOver();
+    // A part may be selected (everything else ghosted): the action shows the whole device moving, so clear it first.
+    if (S.mode !== 'check' && (S.selected || S.preview)) { deselect(); home(); }
+    play(b.dataset.id);
+  });
 
   $('tw-tour-prev').addEventListener('click', () => goTour(S.tour - 1));
   $('tw-tour-steps').addEventListener('click', e => { const b = e.target.closest('.tw-step'); if (b) goTour(+b.dataset.step); });
@@ -876,6 +904,7 @@ function applyCue(c, fresh = false, instant = false) {
   const ex = c.explode ?? explodeGoal(), items = focusItems(c.focus), ms = k => instant ? 0 : k;
   setAutoRotate(!!c.spin && !REDUCED);
   if (instant) setExplode(ex); else tweenExplode(ex);
+  slideParts(c.slide, instant ? 0 : 1300);
   S.selected = S.preview = null; syncList();
   S.vfocus = { items, nodes: new Set(items.flatMap(it => it.nodes)), parts: new Set(items.map(it => it.part)),
     keep: new Set(c.keep || []), dim: new Set(c.dim || []), ghost: c.ghost !== false };
@@ -1145,16 +1174,19 @@ function contextBox() {
 const _cb = new THREE.Box3(), _cv = new THREE.Vector3();
 // Labels persist across beats: a new one fades in where it belongs, a dropped one fades out, and all of
 // them glide (eased) to their spots, so nothing pops or jumps as parts move or labels are added.
-let callouts = [];
+let callouts = [], leaving = [];
 const SVGNS = 'http://www.w3.org/2000/svg';
-function clearCallouts() { callouts = []; $('tw-callouts').innerHTML = '<svg></svg>'; if (TU) TU.tagNotes = {}; }
+function clearCallouts() { callouts = []; leaving = []; $('tw-callouts').innerHTML = '<svg></svg>'; if (TU) TU.tagNotes = {}; }
 function renderCallouts(items) {
   const box = $('tw-callouts'), svg = box.querySelector('svg') || box.appendChild(document.createElementNS(SVGNS, 'svg'));
   const keyOf = it => it.nodes.join('+') + '|' + (it.label || '');
   const want = items.map(keyOf);
   for (const c of callouts) {
     if (want.includes(c.key)) continue;
-    for (const el of [c.dot, c.tag, c.path]) { el.classList.add('out'); setTimeout(() => el.remove(), 400); }
+    // A dropped label keeps riding on its piece while it fades and shrinks away, so it never freezes mid-air.
+    for (const el of [c.dot, c.tag, c.path]) el.classList.add('out');
+    leaving.push(c);
+    setTimeout(() => { for (const el of [c.dot, c.tag, c.path]) el.remove(); leaving = leaving.filter(l => l !== c); }, 650);
   }
   callouts = items.map(it => callouts.find(c => c.key === keyOf(it)) || (() => {
     const p = partById[it.part];
@@ -1183,13 +1215,26 @@ function stepCallouts(now, dt = 0.016) {
     return { c, x: (_cv.x + 1) / 2 * w, y: (1 - _cv.y) / 2 * h };
   });
   // One side for all labels; the left while a question card covers the right of the stage.
-  const right = !(S.mode === 'tutor' && TU?.card) && spots.reduce((a, s) => a + s.x, 0) / spots.length < w * 0.55;
+  // Labels that are already up keep their side, so adding one never sends the whole stack across the screen.
+  const placedSide = callouts.find(c => c.lx !== null && c.right !== undefined);
+  const right = !(S.mode === 'tutor' && TU?.card) && (placedSide ? placedSide.right : spots.reduce((a, s) => a + s.x, 0) / spots.length < w * 0.55);
   const order = [...spots].sort((a, b) => a.y - b.y);
   let floor = sr.y0 + 18, prevH = 34;
+  const offX = Math.min(150, w * 0.2);
   for (const s of order) {
     const th = s.c.tag.offsetHeight || 34;  // a label with a handwritten note under it is taller
     floor += Math.max(0, (th - 34) / 2 + (prevH - 34) / 2);
     s.ty = Math.max(floor, s.y - Math.min(80, h * 0.12));
+    // A label still fading out keeps its spot until it's gone: aim new and moving labels past it, so they glide
+    // into free space instead of sliding underneath it.
+    const tw = s.c.tag.offsetWidth || 120, tx = s.x + (right ? 1 : -1) * offX;
+    const x0 = right ? tx : tx - tw, x1 = right ? tx + tw : tx;
+    for (let guard = 0; guard < 8; guard++) {
+      const L = leaving.find(l => l.lx !== null && Math.abs(s.ty - l.ly) < (th + (l.tag.offsetHeight || 34)) / 2 + 8 &&
+        x0 < (l.right ? l.lx + (l.tag.offsetWidth || 120) : l.lx) && x1 > (l.right ? l.lx : l.lx - (l.tag.offsetWidth || 120)));
+      if (!L) break;
+      s.ty = L.ly + ((L.tag.offsetHeight || 34) + th) / 2 + 8;
+    }
     floor = s.ty + 44; prevH = th;
   }
   const lift = Math.max(0, order[order.length - 1].ty - (sr.y1 - 18));  // keep the stack inside the safe area
@@ -1197,10 +1242,40 @@ function stepCallouts(now, dt = 0.016) {
   for (const s of spots) {
     const c = s.c, tx = s.x + (right ? 1 : -1) * Math.min(150, w * 0.2), ty = s.ty - lift;
     if (c.lx === null) { c.lx = tx; c.ly = ty; } else { c.lx += (tx - c.lx) * ease; c.ly += (ty - c.ly) * ease; }
-    c.dot.style.transform = `translate(${s.x}px, ${s.y}px)`;
-    c.tag.style.transform = `translate(${c.lx}px, ${c.ly}px) translate(${right ? '0' : '-100%'}, -50%)`;
-    c.path.setAttribute('d', `M${s.x},${s.y} L${c.lx},${c.ly}`);
+    c.right = right; c.sx = s.x; c.sy = s.y; c.ty = ty;
+    c.dot.style.transform = `translate(${s.x}px, ${s.y}px) scale(var(--tw-pop))`;
     if (c.dot.classList.contains('pending')) requestAnimationFrame(() => [c.dot, c.tag, c.path].forEach(el => el.classList.remove('pending')));
+  }
+  for (const c of leaving) {  // fading out: the dot and leader follow the piece; the label stays where it was
+    _cb.makeEmpty(); for (const name of c.it.nodes) if (nodes[name]) _cb.expandByObject(nodes[name].obj);
+    _cb.getCenter(_cv).project(camera);
+    c.sx = (_cv.x + 1) / 2 * w; c.sy = (1 - _cv.y) / 2 * h;
+    c.dot.style.transform = `translate(${c.sx}px, ${c.sy}px) scale(var(--tw-pop))`;
+  }
+  // No label ever covers another: a last check against each label's real box. Fading labels hold still; any label
+  // that would still touch one (or another label) is moved clear, down, or up when that runs off the stage.
+  const boxes = [...leaving, ...callouts].filter(c => c.lx !== null).map(c => {
+    const tw = c.tag.offsetWidth || 120, th = c.tag.offsetHeight || 34;
+    return { c, x0: c.right ? c.lx : c.lx - tw, x1: c.right ? c.lx + tw : c.lx, h: th, y: c.ly, rank: leaving.includes(c) ? c.ly : c.ty };
+  });
+  // Fading labels first (they hold still), then the rest in the order of where they're heading, so a label
+  // gliding up past another is never held back behind it (which froze stacks in the wrong order).
+  boxes.sort((a, b) => (leaving.includes(b.c) - leaving.includes(a.c)) || a.rank - b.rank);
+  const placed = [], GAP = 8;
+  for (const b of boxes) {
+    for (let guard = 0; guard < 12; guard++) {
+      const hit = placed.find(p => b.x0 < p.x1 && b.x1 > p.x0 && Math.abs(b.y - p.y) < (b.h + p.h) / 2 + GAP);
+      if (!hit) break;
+      const down = hit.y + (hit.h + b.h) / 2 + GAP, up = hit.y - (hit.h + b.h) / 2 - GAP;
+      b.y = down + b.h / 2 <= h - 8 ? down : up;
+    }
+    placed.push(b);
+    b.c.ly = b.y;
+  }
+  for (const c of [...callouts, ...leaving]) {
+    if (c.lx === null) continue;
+    c.tag.style.transform = `translate(${c.lx}px, ${c.ly}px) translate(${c.right ? '0' : '-100%'}, -50%) scale(var(--tw-pop))`;
+    c.path.setAttribute('d', `M${c.sx},${c.sy} L${c.lx},${c.ly}`);
   }
   // Glow: a slow pulse in each part's color; a fast flicker while current is flowing.
   const fast = S.cue?.current;
@@ -2461,7 +2536,7 @@ function loop(now) {
   const dt = Math.min(0.1, (now - (lastFrame || now)) / 1000); lastFrame = now;
   if (document.hidden || !root) return;
   stepExplode(now);
-  stepPull(now);
+  stepPull(now); stepSlide(now);
   updateDeltas(now);
   applyTransforms();
   stepFly(now);

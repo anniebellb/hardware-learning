@@ -49,6 +49,6 @@ The agent named in `tutor.json` belongs to Annie's ElevenLabs account and only a
 Interactive 3D "how it works" lessons: a narrated video the 3D model performs, an Explore tab and a Quiz, built as one HTML file per device.
 
 - `how-things-work/`: the skill, with its engine, build scripts and references, plus the approved worked example. Start with `SKILL.md`.
-- `devices/`: one folder per device. `devices/mech-switch/` is the mechanical keyboard switch.
+- `devices/`: one folder per device. `devices/mech-switch/` is the mechanical keyboard switch; `devices/amd-am5/` is the AMD Ryzen 7 7800X3D processor in its AM5 socket (no tutor).
 - `docs/`: planning notes. They cover the Branch Education teardown analysis, the original skill plan and the superseded MP4 video plan.
 - `.venv-align/`: a local-only Python environment with Whisper, for timing narration words when ElevenLabs didn't return timings. It isn't in the repo.

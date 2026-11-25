@@ -252,8 +252,14 @@ button.tw-step:hover { transform: scale(1.08); }
 .tw-gauge-bar em::after { content: attr(data-label); position: absolute; top: 18px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-style: normal; color: var(--tw-muted); }
 .tw-gauge.past .tw-gauge-bar em::after { color: var(--tw-ok); font-weight: 650; }
 /* everything in the video eases in: labels, captions, gauge, end card, resume, glow colour */
-.tw-callout-dot, .tw-callout-tag, .tw-callouts path { transition: opacity 0.35s ease; }
+/* labels ease in and out: a soft fade with a slight grow in place, never a pop. --tw-pop is the grow amount; the
+   engine puts scale(var(--tw-pop)) last in each label's transform, so it scales about the label's own centre. */
+@property --tw-pop { syntax: '<number>'; inherits: false; initial-value: 1; }
+.tw-callout-dot, .tw-callout-tag, .tw-callouts path { --tw-pop: 1; transition: opacity 0.55s cubic-bezier(0.4, 0, 0.2, 1), --tw-pop 0.55s cubic-bezier(0.4, 0, 0.2, 1); }
 .tw-callout-dot.pending, .tw-callout-tag.pending, .tw-callouts path.pending, .tw-callout-dot.out, .tw-callout-tag.out, .tw-callouts path.out { opacity: 0; }
+.tw-callout-dot.pending, .tw-callout-dot.out { --tw-pop: 0.4; }
+.tw-callout-tag.pending, .tw-callout-tag.out { --tw-pop: 0.92; }
+@media (prefers-reduced-motion: reduce) { .tw-callout-dot, .tw-callout-tag, .tw-callouts path { transition: opacity 0.2s linear; --tw-pop: 1; } }
 .tw-vcap.enter { animation: tw-fade-in 0.35s ease-out; }
 .tw-gauge:not([hidden]), .tw-resume:not([hidden]) { animation: tw-fade-in 0.35s ease-out; }
 .tw-endcard:not([hidden]) { animation: tw-pop-in 0.4s ease-out; }
